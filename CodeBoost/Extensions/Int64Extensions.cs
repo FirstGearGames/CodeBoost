@@ -46,9 +46,9 @@ public static class Int64Extensions
     /// <param name="value">Value to convert.</param>
     /// <param name="accuracy">Accuracy to use for decimals. This value is typically less than <c>1f</c>.</param>
     /// <returns>The converted double-precision value.</returns>
-    /// <remarks>Faster than <see cref="ToDouble"/> but may accumulate small rounding error for large magnitudes.</remarks>
+    /// <remarks>Faster than <see cref="ToDouble"/> but may accumulate small rounding error for large magnitudes. Multiplied in double precision: a <see cref="long"/> times a <see cref="float"/> is evaluated as a float, which keeps only a float's precision.</remarks>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static double ToDoubleUnsafe(this long value, float accuracy) => value * accuracy;
+    public static double ToDoubleUnsafe(this long value, float accuracy) => value * (double)accuracy;
 
     /// <summary>
     /// Divides the supplied value by the divisor and rounds the result.
