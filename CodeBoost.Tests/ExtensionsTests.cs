@@ -453,9 +453,9 @@ public class ExtensionsTests
     private enum SampleFlags
     {
         None = 0,
-        First = 1,
-        Second = 2,
-        Third = 4,
+        First = 1 << 0,
+        Second = 1 << 1,
+        Third = 1 << 2,
     }
 
     [Fact]
