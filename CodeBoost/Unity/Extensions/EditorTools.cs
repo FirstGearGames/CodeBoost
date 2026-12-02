@@ -263,7 +263,7 @@ namespace CodeBoost.Extensions
         /// Gets the next Rect to draw at.
         /// </summary>
         /// <returns>Returns the next Rect to draw at.</returns>
-        public Rect GetRect(floaT lineSpacingMultiplierOverride = null)
+        public Rect GetRect(float? lineSpacingMultiplierOverride = null)
         {
             float multiplier = lineSpacingMultiplierOverride ?? LineSpacingMultiplier;
 

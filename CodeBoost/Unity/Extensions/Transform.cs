@@ -83,16 +83,16 @@ namespace CodeBoost.Unity.Extensions
             // If destroying immediately then the iteration needs to occur only on the top-most children.
             if (destroyImmediately)
             {
-                List<Transform> children = CollectionPool<Transform>.RentList();
+                List<Transform> children = ListPool<Transform>.Rent();
                 int childCount = t.childCount;
 
                 for (int i = 0; i < childCount; i++)
                     children.Add(t.GetChild(i));
 
                 foreach (Transform child in children)
-                    Object.DestroyImmediate(child);
+                    Object.DestroyImmediate(child.gameObject);
 
-                CollectionPool<Transform>.Return(children);
+                ListPool<Transform>.Return(children);
             }
             // Iterate using Unitys enumerator.
             else
@@ -129,14 +129,14 @@ namespace CodeBoost.Unity.Extensions
         {
             if (!includeParent)
             {
-                List<T0> current = CollectionPool<T0>.RentList();
+                List<T0> current = ListPool<T0>.Rent();
                 for (int i = 0; i < parent.childCount; i++)
                 {
                     parent.GetChild(i).GetComponentsInChildren(includeInactive, current);
                     results.AddRange(current);
                 }
 
-                CollectionPool<T0>.Return(current);
+                ListPool<T0>.Return(current);
             }
             else
             {
