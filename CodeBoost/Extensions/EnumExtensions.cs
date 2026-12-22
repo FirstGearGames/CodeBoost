@@ -159,16 +159,18 @@ public static class EnumExtensions
     public static Type GetUnderlyingType<T0>() where T0 : Enum => Enum.GetUnderlyingType(typeof(T0));
 
     /// <summary>
-    /// Checks if the underlying type is of expected value.
+    /// Checks whether the underlying type of <typeparamref name="T0"/> is <paramref name="expectedType"/>, logging an error when it is not.
     /// </summary>
-    public static bool TryValidateUnderlyingType<T0>(Type expectedValue) where T0 : Enum
+    /// <param name="expectedType">The underlying type the enum is expected to have.</param>
+    /// <returns>True when the underlying type is the expected type.</returns>
+    public static bool TryValidateUnderlyingType<T0>(Type expectedType) where T0 : Enum
     {
         Type underlyingType = Enum.GetUnderlyingType(typeof(T0));
 
-        if (underlyingType != expectedValue)
+        if (underlyingType != expectedType)
         {
             typeof(T0).TryGetFullName(out string fullName);
-            Logger<Enum>.LogError($"Enum [{fullName}] has an underlying type [{underlyingType.Name}] when [{expectedValue.Name}] is expected.");
+            Logger<Enum>.LogError($"Enum [{fullName}] has an underlying type [{underlyingType.Name}] when [{expectedType.Name}] is expected.");
             return false;
         }
 

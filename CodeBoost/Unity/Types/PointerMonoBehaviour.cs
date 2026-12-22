@@ -30,8 +30,8 @@ namespace CodeBoost.Unity.Types
         /// </summary>
         public void OnPointerUp(PointerEventData eventData) => OnPressed(false, eventData);
 
-        public virtual void OnHovered(bool hovered, PointerEventData eventData) { }
-        public virtual void OnPressed(bool pressed, PointerEventData eventData) { }
+        public virtual void OnHovered(bool isHovered, PointerEventData eventData) { }
+        public virtual void OnPressed(bool isPressed, PointerEventData eventData) { }
     }
 }
 

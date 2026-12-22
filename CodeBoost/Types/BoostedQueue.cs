@@ -67,9 +67,9 @@ public class BoostedQueue<T0>
     /// Tries to dequeue the next entry.
     /// </summary>
     /// <param name = "result"> Dequeued entry. </param>
-    /// <param name = "defaultArrayEntry"> True to set the array entry as default. </param>
+    /// <param name = "canClearArrayEntry"> True to set the array entry as default. </param>
     /// <returns> True if an entry existed to dequeue. </returns>
-    public bool TryDequeue(out T0 result, bool defaultArrayEntry = true)
+    public bool TryDequeue(out T0 result, bool canClearArrayEntry = true)
     {
         if (_writtenCount == 0)
         {
@@ -78,7 +78,7 @@ public class BoostedQueue<T0>
             return false;
         }
 
-        result = Dequeue(defaultArrayEntry);
+        result = Dequeue(canClearArrayEntry);
 
         return true;
     }
@@ -86,16 +86,16 @@ public class BoostedQueue<T0>
     /// <summary>
     /// Dequeues the next entry.
     /// </summary>
-    /// <param name = "defaultArrayEntry"> True to set the array entry as default. </param>
+    /// <param name = "canClearArrayEntry"> True to set the array entry as default. </param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public T0 Dequeue(bool defaultArrayEntry = true)
+    public T0 Dequeue(bool canClearArrayEntry = true)
     {
         if (_writtenCount == 0)
             return default;
 
         int read = _readCount;
         T0 result = _items[read];
-        if (defaultArrayEntry)
+        if (canClearArrayEntry)
             _items[read] = default;
 
         _writtenCount--;

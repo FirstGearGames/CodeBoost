@@ -13,8 +13,8 @@ public static class Weighted
     /// <param name = "source"> values to pick from. </param>
     /// <param name = "count"> Number of entries to get. </param>
     /// <param name = "results"> Results of entries. Key is the entry, Value is the number of times the entry was picked. </param>
-    /// <param name = "allowRepeatingEntries"> True to allow the same entry to be picked more than once. </param>
-    public static void GetValues<T0>(List<T0> source, uint count, ref Dictionary<T0, uint> results, bool allowRepeatingEntries = false) where T0 : IWeighted => GetValues(source, new UIntRange(count, count), ref results, allowRepeatingEntries);
+    /// <param name = "canRepeatEntries"> True to allow the same entry to be picked more than once. </param>
+    public static void GetValues<T0>(List<T0> source, uint count, ref Dictionary<T0, uint> results, bool canRepeatEntries = false) where T0 : IWeighted => GetValues(source, new UIntRange(count, count), ref results, canRepeatEntries);
 
     /// <summary>
     /// Returns random values selected by weight.
@@ -22,8 +22,8 @@ public static class Weighted
     /// <param name = "source"> values to pick from. </param>
     /// <param name = "countRange"> Number of entries to get. </param>
     /// <param name = "results"> Results of entries. Key is the entry, Value is the number of times the entry was picked. </param>
-    /// <param name = "allowRepeatingEntries"> True to allow the same entry to be picked more than once. </param>
-    public static void GetValues<T0>(List<T0> source, UIntRange countRange, ref Dictionary<T0, uint> results, bool allowRepeatingEntries = false) where T0 : IWeighted
+    /// <param name = "canRepeatEntries"> True to allow the same entry to be picked more than once. </param>
+    public static void GetValues<T0>(List<T0> source, UIntRange countRange, ref Dictionary<T0, uint> results, bool canRepeatEntries = false) where T0 : IWeighted
     {
         if (source is null)
         {
@@ -86,7 +86,7 @@ public static class Weighted
                  * then remove it possible results
                  * and update weight to be without
                  * the items weight. */
-                if (!allowRepeatingEntries || newCount >= item.GetQuantityRange().Maximum)
+                if (!canRepeatEntries || newCount >= item.GetQuantityRange().Maximum)
                 {
                     exhaustedIndexes.Add(i);
                     totalWeight -= weight;

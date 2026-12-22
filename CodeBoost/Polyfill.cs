@@ -42,29 +42,29 @@ internal static class Polyfill
         Math.Clamp(value, min, max);
 #endif
 
-    public static bool IsReferenceOrContainsReferences<T>() =>
+    public static bool IsReferenceOrContainsReferences<T0>() =>
 #if NETSTANDARD2_0
-        ReferenceCheck<T>.Result;
+        ReferenceCheck<T0>.Result;
 #else
-        RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+        RuntimeHelpers.IsReferenceOrContainsReferences<T0>();
 #endif
 
     /// <summary>
-    /// Answers <see cref="IsReferenceOrContainsReferences{T}"/> by walking the type, for the targets whose runtime does not expose
-    /// <see cref="RuntimeHelpers.IsReferenceOrContainsReferences{T}"/>.
+    /// Answers <see cref="IsReferenceOrContainsReferences{T0}"/> by walking the type, for the targets whose runtime does not expose
+    /// <see cref="RuntimeHelpers.IsReferenceOrContainsReferences{T0}"/>.
     /// </summary>
-    /// <typeparam name="T">The type to inspect.</typeparam>
+    /// <typeparam name="T0">The type to inspect.</typeparam>
     /// <remarks>
     /// Compiled on every target even though only <c>NETSTANDARD2_0</c> dispatches to it, so it can be exercised by tests: they run on
     /// a target that takes the intrinsic instead, and a fallback that is only compiled where nothing can run it ships unproven. There
     /// is no cost to a target that does not use it, since a generic type's static constructor runs only if something touches it.
     /// </remarks>
-    internal static class ReferenceCheck<T>
+    internal static class ReferenceCheck<T0>
     {
         /// <summary>
-        /// True when <typeparamref name="T"/> is a reference type, or a value type holding one anywhere in its layout.
+        /// True when <typeparamref name="T0"/> is a reference type, or a value type holding one anywhere in its layout.
         /// </summary>
-        public static readonly bool Result = Compute(typeof(T), []);
+        public static readonly bool Result = Compute(typeof(T0), []);
 
         private static bool Compute(Type type, HashSet<Type> visitedTypes)
         {
@@ -92,7 +92,7 @@ internal static class Polyfill
     }
 
 #if NETSTANDARD2_0
-    public static bool TryPop<T>(this Stack<T> stack, out T result)
+    public static bool TryPop<T0>(this Stack<T0> stack, out T0 result)
     {
         if (stack.Count == 0)
         {

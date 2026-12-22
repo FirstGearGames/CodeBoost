@@ -120,20 +120,20 @@ namespace CodeBoost.Unity.Types
         public static T0 Rent<T0>(GameObject prefab, Vector3 position, Quaternion rotation) where T0 : Component => Rent(prefab, position, rotation).GetComponent<T0>();
 
         /// <summary>
-        /// Returns a rented instance once a delay has passed, as <see cref="Object.Destroy(Object, float)"/> destroys after one. With no
-        /// pool, nothing was rented from one, so the instance is destroyed after the delay instead.
+        /// Returns a rented instance once a delaySeconds has passed, as <see cref="Object.Destroy(Object, float)"/> destroys after one. With no
+        /// pool, nothing was rented from one, so the instance is destroyed after the delaySeconds instead.
         /// </summary>
         /// <param name="instance">The instance to return.</param>
-        /// <param name="delay">Seconds to wait before returning it.</param>
-        public static void Return(GameObject instance, float delay)
+        /// <param name="delaySeconds">Seconds to wait before returning it.</param>
+        public static void Return(GameObject instance, float delaySeconds)
         {
             if (instance == null)
                 return;
 
             if (_instance == null)
-                Destroy(instance, delay);
+                Destroy(instance, delaySeconds);
             else
-                _instance._returnTimesByInstance[instance] = Time.time + delay;
+                _instance._returnTimesByInstance[instance] = Time.time + delaySeconds;
         }
 
         /// <summary>
@@ -165,8 +165,8 @@ namespace CodeBoost.Unity.Types
         /// Sets how long, in seconds, a prefab's pool may sit idle or an instance stay parked before it is destroyed. Zero or less keeps
         /// them. Makes the pool if there is none, so it applies from the first rent.
         /// </summary>
-        /// <param name="expirationDuration">The duration, in seconds.</param>
-        public static void SetExpirationDuration(float expirationDuration) => GetOrCreateInstance()._expirationDuration = expirationDuration;
+        /// <param name="expirationSeconds">The duration, in seconds.</param>
+        public static void SetExpirationDuration(float expirationSeconds) => GetOrCreateInstance()._expirationDuration = expirationSeconds;
 
         /// <summary>
         /// Rents an instance under a parent.
@@ -445,12 +445,12 @@ namespace CodeBoost.Unity.Types
             }
 
             /// <summary>
-            /// Destroys the instances parked longer than a duration.
+            /// Destroys the instances parked longer than a durationSeconds.
             /// </summary>
-            /// <param name="duration">How long, in seconds, an instance may stay parked.</param>
-            public void DestroyParkedLongerThan(float duration)
+            /// <param name="durationSeconds">How long, in seconds, an instance may stay parked.</param>
+            public void DestroyParkedLongerThan(float durationSeconds)
             {
-                float oldestKeptTime = Time.time - duration;
+                float oldestKeptTime = Time.time - durationSeconds;
                 int expiredCount = 0;
 
                 // Parked in time order, so the expired ones lead the list.

@@ -205,7 +205,7 @@ public class ResettableRingBuffer<T0> : IPoolResettable, IEnumerable<T0> where T
 
         T0 result = Collection[offset];
 
-        RemoveRange(fromStart: true, 1);
+        RemoveRange(isFromStart: true, 1);
 
         return result;
     }
@@ -230,7 +230,7 @@ public class ResettableRingBuffer<T0> : IPoolResettable, IEnumerable<T0> where T
 
         result = Collection[offset];
 
-        RemoveRange(fromStart: true, 1);
+        RemoveRange(isFromStart: true, 1);
 
         return true;
     }
@@ -312,9 +312,9 @@ public class ResettableRingBuffer<T0> : IPoolResettable, IEnumerable<T0> where T
     /// <summary>
     /// Removes values from the simulated start of the collection.
     /// </summary>
-    /// <param name = "fromStart"> True to remove from the start, false to remove from the end. </param>
+    /// <param name = "isFromStart"> True to remove from the start, false to remove from the end. </param>
     /// <param name = "length"> Number of entries to remove. </param>
-    public void RemoveRange(bool fromStart, int length)
+    public void RemoveRange(bool isFromStart, int length)
     {
         if (length == 0)
             return;
@@ -335,7 +335,7 @@ public class ResettableRingBuffer<T0> : IPoolResettable, IEnumerable<T0> where T
         bool isReferenceOrContainsReferences = Polyfill.IsReferenceOrContainsReferences<T0>();
         int capacity = Capacity;
 
-        if (fromStart)
+        if (isFromStart)
         {
             if (isReferenceOrContainsReferences)
             {

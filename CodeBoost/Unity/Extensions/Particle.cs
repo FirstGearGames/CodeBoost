@@ -14,9 +14,9 @@ namespace CodeBoost.Unity.Extensions
         /// </summary>
         /// <param name = "systems"> </param>
         /// <returns>Returns the time required for the particle systems to play out.</returns>
-        public static float StopParticleSystem(ParticleSystem[] systems, bool stopLoopingOnly)
+        public static float StopParticleSystem(ParticleSystem[] systems, bool isLoopingOnly)
         {
-            return StopParticleSystem(systems, stopLoopingOnly, ParticleSystemStopBehavior.StopEmitting);
+            return StopParticleSystem(systems, isLoopingOnly, ParticleSystemStopBehavior.StopEmitting);
         }
 
         /// <summary>
@@ -34,14 +34,14 @@ namespace CodeBoost.Unity.Extensions
         /// </summary>
         /// <param name = "systems"> </param>
         /// <returns>Returns the time required for the particle systems to play out.</returns>
-        public static float StopParticleSystem(ParticleSystem[] systems, bool stopLoopingOnly, ParticleSystemStopBehavior stopBehavior = ParticleSystemStopBehavior.StopEmitting)
+        public static float StopParticleSystem(ParticleSystem[] systems, bool isLoopingOnly, ParticleSystemStopBehavior stopBehavior = ParticleSystemStopBehavior.StopEmitting)
         {
             if (systems is null)
                 return 0f;
 
             float playOutDuration = 0f;
             for (int i = 0; i < systems.Length; i++)
-                playOutDuration = Mathf.Max(playOutDuration, StopParticleSystem(systems[i], stopLoopingOnly, stopBehavior));
+                playOutDuration = Mathf.Max(playOutDuration, StopParticleSystem(systems[i], isLoopingOnly, stopBehavior));
 
             return playOutDuration;
         }
@@ -51,9 +51,9 @@ namespace CodeBoost.Unity.Extensions
         /// </summary>
         /// <param name = "systems"> </param>
         /// <returns>Returns the time required for the particle system to play out.</returns>
-        public static float StopParticleSystem(ParticleSystem system, bool stopLoopingOnly, bool stopChildren = false)
+        public static float StopParticleSystem(ParticleSystem system, bool isLoopingOnly, bool isCascadedToChildren = false)
         {
-            return StopParticleSystem(system, stopLoopingOnly, ParticleSystemStopBehavior.StopEmitting, stopChildren);
+            return StopParticleSystem(system, isLoopingOnly, ParticleSystemStopBehavior.StopEmitting, isCascadedToChildren);
         }
 
         /// <summary>
@@ -61,29 +61,29 @@ namespace CodeBoost.Unity.Extensions
         /// </summary>
         /// <param name = "systems"> </param>
         /// <returns>Returns the time required for the particle system to play out.</returns>
-        public static float StopParticleSystem(ParticleSystem system, ParticleSystemStopBehavior stopBehavior = ParticleSystemStopBehavior.StopEmitting, bool stopChildren = false)
+        public static float StopParticleSystem(ParticleSystem system, ParticleSystemStopBehavior stopBehavior = ParticleSystemStopBehavior.StopEmitting, bool isCascadedToChildren = false)
         {
-            return StopParticleSystem(system, false, stopBehavior, stopChildren);
+            return StopParticleSystem(system, false, stopBehavior, isCascadedToChildren);
         }
 
         /// <summary>
         /// Calls stop on the specified particle system while returning the time required to play out.
         /// </summary>
-        public static float StopParticleSystem(ParticleSystem system, bool stopLoopingOnly, ParticleSystemStopBehavior stopBehavior = ParticleSystemStopBehavior.StopEmitting, bool stopChildren = false)
+        public static float StopParticleSystem(ParticleSystem system, bool isLoopingOnly, ParticleSystemStopBehavior stopBehavior = ParticleSystemStopBehavior.StopEmitting, bool isCascadedToChildren = false)
         {
             if (system is null)
                 return 0f;
-            if (stopChildren)
+            if (isCascadedToChildren)
             {
                 ParticleSystem[] all = system.GetComponentsInChildren<ParticleSystem>();
-                StopParticleSystem(all, stopLoopingOnly, stopBehavior);
+                StopParticleSystem(all, isLoopingOnly, stopBehavior);
             }
 
             float playOutDuration = 0f;
             float timeLeft = system.main.duration - system.time;
             playOutDuration = Mathf.Max(playOutDuration, timeLeft);
 
-            if (stopLoopingOnly)
+            if (isLoopingOnly)
             {
                 if (system.main.loop)
                     system.Stop(false, stopBehavior);

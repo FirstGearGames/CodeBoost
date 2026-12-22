@@ -83,7 +83,7 @@ public class WeightedTests
         List<WeightedItem> source = [only];
         Dictionary<WeightedItem, uint> results = new();
 
-        Weighted.GetValues(source, 3u, ref results, allowRepeatingEntries: true);
+        Weighted.GetValues(source, 3u, ref results, canRepeatEntries: true);
 
         Assert.True(results.ContainsKey(only));
         Assert.Equal(3u, results[only]);
@@ -96,7 +96,7 @@ public class WeightedTests
         List<WeightedItem> source = [capped];
         Dictionary<WeightedItem, uint> results = new();
 
-        Weighted.GetValues(source, 10u, ref results, allowRepeatingEntries: true);
+        Weighted.GetValues(source, 10u, ref results, canRepeatEntries: true);
 
         Assert.Equal(2u, results[capped]);
     }
@@ -113,7 +113,7 @@ public class WeightedTests
 
         Dictionary<WeightedItem, uint> results = new();
 
-        Weighted.GetValues(source, 3u, ref results, allowRepeatingEntries: false);
+        Weighted.GetValues(source, 3u, ref results, canRepeatEntries: false);
 
         Assert.Equal(3, results.Count);
 
@@ -132,7 +132,7 @@ public class WeightedTests
 
         Dictionary<WeightedItem, uint> results = new();
 
-        Weighted.GetValues(source, 99u, ref results, allowRepeatingEntries: false);
+        Weighted.GetValues(source, 99u, ref results, canRepeatEntries: false);
 
         Assert.Equal(2, results.Count);
 
@@ -152,7 +152,7 @@ public class WeightedTests
 
         Dictionary<WeightedItem, uint> results = new();
 
-        Weighted.GetValues(source, 50u, ref results, allowRepeatingEntries: true);
+        Weighted.GetValues(source, 50u, ref results, canRepeatEntries: true);
 
         uint totalPicked = 0;
         foreach (KeyValuePair<WeightedItem, uint> entry in results)
@@ -170,7 +170,7 @@ public class WeightedTests
 
         Dictionary<WeightedItem, uint> results = new();
 
-        Weighted.GetValues(source, 500u, ref results, allowRepeatingEntries: true);
+        Weighted.GetValues(source, 500u, ref results, canRepeatEntries: true);
 
         results.TryGetValue(heavy, out uint heavyCount);
         results.TryGetValue(light, out uint lightCount);
@@ -185,7 +185,7 @@ public class WeightedTests
         List<WeightedItem> source = [only];
         Dictionary<WeightedItem, uint> results = new();
 
-        Weighted.GetValues(source, new UIntRange(4u, 4u), ref results, allowRepeatingEntries: true);
+        Weighted.GetValues(source, new UIntRange(4u, 4u), ref results, canRepeatEntries: true);
 
         Assert.Equal(4u, results[only]);
     }

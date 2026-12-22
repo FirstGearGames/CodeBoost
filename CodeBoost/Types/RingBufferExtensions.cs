@@ -32,15 +32,15 @@ public static class RingBufferExtensions
     /// Walks the ring forward from the oldest entry and outputs the first one that satisfies <paramref name="matcher"/>.
     /// </summary>
     /// <typeparam name="T0">The element type.</typeparam>
-    /// <typeparam name="TMatcher">The matcher type. Constrained to <c>struct</c> so the JIT specializes the generic and inlines <see cref="IRingBufferMatcher{T0}.IsMatch"/>.</typeparam>
+    /// <typeparam name="T1">The matcher type. Constrained to <c>struct</c> so the JIT specializes the generic and inlines <see cref="IRingBufferMatcher{T0}.IsMatch"/>.</typeparam>
     /// <param name="buffer">The ring buffer to walk.</param>
     /// <param name="matcher">The matcher used to test each entry.</param>
     /// <param name="value">The matched entry on success; <c>default</c> when no entry matched.</param>
     /// <param name="simulatedIndex">The simulated index of the matched entry on success; -1 when no entry matched.</param>
     /// <returns>True when an entry matched.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryFindFirst<T0, TMatcher>(this RingBuffer<T0> buffer, ref TMatcher matcher, out T0 value, out int simulatedIndex)
-        where TMatcher : struct, IRingBufferMatcher<T0>
+    public static bool TryFindFirst<T0, T1>(this RingBuffer<T0> buffer, ref T1 matcher, out T0 value, out int simulatedIndex)
+        where T1 : struct, IRingBufferMatcher<T0>
     {
         RingBufferWalkState<T0> state = buffer.GetWalkState();
         return TryFindFirst(in state, ref matcher, out value, out simulatedIndex);
@@ -50,8 +50,8 @@ public static class RingBufferExtensions
     /// Walks the ring forward from the oldest entry and outputs the first one that satisfies <paramref name="matcher"/>. Use this overload when the caller already holds a hoisted <see cref="RingBufferWalkState{T0}"/> so multiple lookups share one state read.
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryFindFirst<T0, TMatcher>(in RingBufferWalkState<T0> state, ref TMatcher matcher, out T0 value, out int simulatedIndex)
-        where TMatcher : struct, IRingBufferMatcher<T0>
+    public static bool TryFindFirst<T0, T1>(in RingBufferWalkState<T0> state, ref T1 matcher, out T0 value, out int simulatedIndex)
+        where T1 : struct, IRingBufferMatcher<T0>
     {
         int count = state.Count;
         int capacity = state.Capacity;

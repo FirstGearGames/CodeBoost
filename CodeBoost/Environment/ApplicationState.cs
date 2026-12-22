@@ -33,7 +33,7 @@ public static class ApplicationState
     /// </summary>
     public static event IApplicationState.FocusChangedHandler FocusChanged;
 
-    private static void ApplicationState_OnFocusChanged(bool isFocused) => FocusChanged?.Invoke(isFocused);
+    private static void ApplicationState_OnFocusChanged(bool hasFocus) => FocusChanged?.Invoke(hasFocus);
         
     /// <summary>
     /// Returns whether the application is quitting.

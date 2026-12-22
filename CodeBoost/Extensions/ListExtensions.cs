@@ -76,15 +76,15 @@ public static class ListExtensions
     /// <summary>
     /// Shuffles the collection.
     /// </summary>
-    public static void Shuffle<T0>(this List<T0> lst)
+    public static void Shuffle<T0>(this List<T0> list)
     {
         Random random = Random.Value!;
 
-        int n = lst.Count;
+        int n = list.Count;
         for (int i = 0; i < n - 1; i++)
         {
             int r = i + random.Next(n - i);
-            (lst[r], lst[i]) = (lst[i], lst[r]);
+            (list[r], list[i]) = (list[i], list[r]);
         }
     }
 

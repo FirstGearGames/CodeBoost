@@ -29,23 +29,23 @@ namespace CodeBoost.Unity.Extensions
         /// Finds all objects in the scene of the specified type. This method is very expensive.
         /// </summary>
         /// <typeparam name = "T"> </typeparam>
-        /// <param name = "requireSceneLoaded"> True if the scene must be fully loaded before trying to seek objects. </param>
+        /// <param name = "isLoadedSceneOnly"> True if the scene must be fully loaded before trying to seek objects. </param>
         /// <returns>Returns a list containing all objects of the specified type found in the scene.</returns>
-        public static List<T0> FindAllObjectsOfType<T0>(bool activeSceneOnly = true, bool requireSceneLoaded = false, bool includeDDOL = true, bool includeInactive = true)
+        public static List<T0> FindAllObjectsOfType<T0>(bool isActiveSceneOnly = true, bool isLoadedSceneOnly = false, bool isDontDestroyOnLoadRootIncluded = true, bool includeInactive = true)
         {
             List<T0> results = new();
             for (int i = 0; i < SceneManager.sceneCount; i++)
             {
                 Scene scene = SceneManager.GetSceneAt(i);
                 // If to include only current scene.
-                if (activeSceneOnly)
+                if (isActiveSceneOnly)
                 {
                     if (SceneManager.GetActiveScene() != scene)
                         continue;
                 }
 
                 // If the scene must be fully loaded to seek objects within.
-                if (!scene.isLoaded && requireSceneLoaded)
+                if (!scene.isLoaded && isLoadedSceneOnly)
                     continue;
 
                 GameObject[] allGameObjects = scene.GetRootGameObjects();
@@ -56,7 +56,7 @@ namespace CodeBoost.Unity.Extensions
             }
 
             // If to also include DontDestroyOnLoadRoot.
-            if (includeDDOL)
+            if (isDontDestroyOnLoadRootIncluded)
             {
                 GameObject dontDestroyOnLoadObject = DontDestroyOnLoadRoot.GetOrCreateInstance().gameObject;
                 results.AddRange(dontDestroyOnLoadObject.GetComponentsInChildren<T0>(includeInactive));

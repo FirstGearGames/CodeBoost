@@ -401,7 +401,7 @@ public class RingBufferTests
         ringBuffer.Add(1);
         ringBuffer.Add(2);
 
-        ringBuffer.RemoveRange(fromStart: true, 0);
+        ringBuffer.RemoveRange(isFromStart: true, 0);
 
         Assert.Equal(2, ringBuffer.Count);
         Assert.Equal(1, ringBuffer[0]);
@@ -416,7 +416,7 @@ public class RingBufferTests
         ringBuffer.Add(1);
         ringBuffer.Add(2);
 
-        ringBuffer.RemoveRange(fromStart: true, -3);
+        ringBuffer.RemoveRange(isFromStart: true, -3);
 
         Assert.Equal(2, ringBuffer.Count);
     }
@@ -429,7 +429,7 @@ public class RingBufferTests
         for (int i = 1; i <= 5; i++)
             ringBuffer.Add(i);
 
-        ringBuffer.RemoveRange(fromStart: true, 2);
+        ringBuffer.RemoveRange(isFromStart: true, 2);
 
         Assert.Equal(3, ringBuffer.Count);
         Assert.Equal(3, ringBuffer[0]);
@@ -445,7 +445,7 @@ public class RingBufferTests
         for (int i = 1; i <= 5; i++)
             ringBuffer.Add(i);
 
-        ringBuffer.RemoveRange(fromStart: false, 2);
+        ringBuffer.RemoveRange(isFromStart: false, 2);
 
         Assert.Equal(3, ringBuffer.Count);
         Assert.Equal(1, ringBuffer[0]);
@@ -462,7 +462,7 @@ public class RingBufferTests
         ringBuffer.Add(2);
         ringBuffer.Add(3);
 
-        ringBuffer.RemoveRange(fromStart: true, 3);
+        ringBuffer.RemoveRange(isFromStart: true, 3);
 
         Assert.Equal(0, ringBuffer.Count);
         Assert.Equal(0, ringBuffer.WriteIndex);
@@ -476,7 +476,7 @@ public class RingBufferTests
         ringBuffer.Add(1);
         ringBuffer.Add(2);
 
-        ringBuffer.RemoveRange(fromStart: false, 99);
+        ringBuffer.RemoveRange(isFromStart: false, 99);
 
         Assert.Equal(0, ringBuffer.Count);
     }
@@ -493,7 +493,7 @@ public class RingBufferTests
         ringBuffer.Add(5);
         ringBuffer.Add(6);
 
-        ringBuffer.RemoveRange(fromStart: true, 2);
+        ringBuffer.RemoveRange(isFromStart: true, 2);
 
         Assert.Equal(2, ringBuffer.Count);
         Assert.Equal(5, ringBuffer[0]);
@@ -512,7 +512,7 @@ public class RingBufferTests
         ringBuffer.Add(5);
         ringBuffer.Add(6);
 
-        ringBuffer.RemoveRange(fromStart: false, 2);
+        ringBuffer.RemoveRange(isFromStart: false, 2);
 
         Assert.Equal(2, ringBuffer.Count);
         Assert.Equal(3, ringBuffer[0]);
@@ -743,7 +743,7 @@ public class RingBufferTests
         ringBuffer.Add("c");
         ringBuffer.Add("d");
 
-        ringBuffer.RemoveRange(fromStart: false, 2);
+        ringBuffer.RemoveRange(isFromStart: false, 2);
 
         Assert.Equal(2, ringBuffer.Count);
         Assert.Equal("a", ringBuffer[0]);

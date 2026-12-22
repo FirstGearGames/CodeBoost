@@ -10,8 +10,8 @@ public interface IApplicationState
     /// <summary>
     /// Represents the method that handles the <see cref="FocusChanged"/> event.
     /// </summary>
-    /// <param name="isFocused">True when the application has gained focus; false when it has lost it.</param>
-    public delegate void FocusChangedHandler(bool isFocused);
+    /// <param name="hasFocus">True when the application has gained focus; false when it has lost it.</param>
+    public delegate void FocusChangedHandler(bool hasFocus);
 
     /// <summary>
     /// Returns whether the application is quitting.

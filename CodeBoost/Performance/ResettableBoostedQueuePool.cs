@@ -48,7 +48,7 @@ public static class ResettableBoostedQueuePool<T0> where T0 : IPoolResettable, n
     {
         bool isReferenceOrContainsReferences = Polyfill.IsReferenceOrContainsReferences<T0>();
 
-        while (value.TryDequeue(out T0 entry, defaultArrayEntry: isReferenceOrContainsReferences))
+        while (value.TryDequeue(out T0 entry, canClearArrayEntry: isReferenceOrContainsReferences))
             ResettableObjectPool<T0>.Return(entry);
 
         value.ResetWriteState();

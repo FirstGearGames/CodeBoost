@@ -51,19 +51,19 @@ namespace CodeBoost.Unity.Extensions
 
     public static class KeyboardExtensions
     {
-        public static bool GetKeyPressed(this Keyboard kb, Key kc)
+        public static bool GetKeyPressed(this Keyboard keyboard, Key key)
         {
-            return kb[kc].wasPressedThisFrame;
+            return keyboard[key].wasPressedThisFrame;
         }
 
-        public static bool GetKeyHeld(this Keyboard kb, Key kc)
+        public static bool GetKeyHeld(this Keyboard keyboard, Key key)
         {
-            return kb[kc].isPressed;
+            return keyboard[key].isPressed;
         }
 
-        public static bool GetKeyReleased(this Keyboard kb, Key kc)
+        public static bool GetKeyReleased(this Keyboard keyboard, Key key)
         {
-            return kb[kc].wasReleasedThisFrame;
+            return keyboard[key].wasReleasedThisFrame;
         }
     }
 

@@ -301,7 +301,7 @@ public class RingBuffer<T0> : IEnumerable<T0>
 
         T0 result = Collection[offset];
 
-        RemoveRange(fromStart: true, 1);
+        RemoveRange(isFromStart: true, 1);
 
         return result;
     }
@@ -326,7 +326,7 @@ public class RingBuffer<T0> : IEnumerable<T0>
 
         result = Collection[offset];
 
-        RemoveRange(fromStart: true, 1);
+        RemoveRange(isFromStart: true, 1);
 
         return true;
     }
@@ -429,9 +429,9 @@ public class RingBuffer<T0> : IEnumerable<T0>
     /// <summary>
     /// Removes values from the simulated start of the collection.
     /// </summary>
-    /// <param name = "fromStart"> True to remove from the start, false to remove from the end. </param>
+    /// <param name = "isFromStart"> True to remove from the start, false to remove from the end. </param>
     /// <param name = "length"> Number of entries to remove. </param>
-    public void RemoveRange(bool fromStart, int length)
+    public void RemoveRange(bool isFromStart, int length)
     {
         if (length == 0)
             return;
@@ -452,7 +452,7 @@ public class RingBuffer<T0> : IEnumerable<T0>
         bool isReferenceOrContainsReferences = Polyfill.IsReferenceOrContainsReferences<T0>();
         int capacity = Capacity;
 
-        if (fromStart)
+        if (isFromStart)
         {
             if (isReferenceOrContainsReferences)
             {

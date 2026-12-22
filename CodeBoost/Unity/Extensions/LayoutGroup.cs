@@ -13,10 +13,10 @@ namespace CodeBoost.Unity.Extensions
         /// <summary>
         /// Returns how many entries can fit into a GridLayoutGroup.
         /// </summary>
-        public static int EntriesPerWidth(this GridLayoutGroup lg)
+        public static int EntriesPerWidth(this GridLayoutGroup gridLayoutGroup)
         {
-            RectTransform rectTransform = lg.GetComponent<RectTransform>();
-            return Mathf.CeilToInt(rectTransform.rect.width / lg.cellSize.x);
+            RectTransform rectTransform = gridLayoutGroup.GetComponent<RectTransform>();
+            return Mathf.CeilToInt(rectTransform.rect.width / gridLayoutGroup.cellSize.x);
         }
     }
 }

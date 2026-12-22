@@ -29,32 +29,32 @@ namespace CodeBoost.Unity.Extensions
         /// <summary>
         /// Adds a property field.
         /// </summary>
-        public static void AddPropertyField(SerializedProperty sp, string fieldName, string tooltip = "")
+        public static void AddPropertyField(SerializedProperty serializedProperty, string fieldName, string tooltip = "")
         {
             if (tooltip == "")
-                tooltip = sp.tooltip;
+                tooltip = serializedProperty.tooltip;
 
-            EditorGUILayout.PropertyField(sp, new GUIContent(fieldName, tooltip));
+            EditorGUILayout.PropertyField(serializedProperty, new GUIContent(fieldName, tooltip));
         }
 
         /// <summary>
         /// Adds a property field.
         /// </summary>
-        public static void AddPropertyField(SerializedProperty sp, GUIContent guiContent)
+        public static void AddPropertyField(SerializedProperty serializedProperty, GUIContent guiContent)
         {
-            EditorGUILayout.PropertyField(sp, guiContent);
+            EditorGUILayout.PropertyField(serializedProperty, guiContent);
         }
 
         /// <summary>
         /// Adds a property field.
         /// </summary>
-        public static void AddPropertyField(SerializedProperty sp, GUIContent guiContent = null, EditorLayoutEnableType enableType = EditorLayoutEnableType.Enabled, params GUILayoutOption[] options)
+        public static void AddPropertyField(SerializedProperty serializedProperty, GUIContent guiContent = null, EditorLayoutEnableType enableType = EditorLayoutEnableType.Enabled, params GUILayoutOption[] options)
         {
             bool disable = IsDisableLayoutType(enableType);
             if (disable)
                 GUI.enabled = false;
 
-            EditorGUILayout.PropertyField(sp, guiContent, options);
+            EditorGUILayout.PropertyField(serializedProperty, guiContent, options);
 
             if (disable)
                 GUI.enabled = true;
@@ -166,17 +166,17 @@ namespace CodeBoost.Unity.Extensions
         /// <summary>
         /// Draws a label.
         /// </summary>
-        public void DrawLabel(GUIContent lLabel) => DrawLabel(lLabel, EditorStyles.label.fontStyle, indent: 0);
+        public void DrawLabel(GUIContent label) => DrawLabel(label, EditorStyles.label.fontStyle, indent: 0);
 
         /// <summary>
         /// Draws a label.
         /// </summary>
-        public void DrawLabel(GUIContent lLabel, FontStyle styleOverride) => DrawLabel(lLabel, styleOverride, indent: 0);
+        public void DrawLabel(GUIContent label, FontStyle labelStyle) => DrawLabel(label, labelStyle, indent: 0);
 
         /// <summary>
         /// Draws a label.
         /// </summary>
-        public void DrawLabel(GUIContent lLabel, FontStyle styleOverride, int indent)
+        public void DrawLabel(GUIContent label, FontStyle labelStyle, int indent)
         {
             PropertiesDrawn++;
 
@@ -185,9 +185,9 @@ namespace CodeBoost.Unity.Extensions
 
             // Set style.
             FontStyle startingStyle = EditorStyles.label.fontStyle;
-            EditorStyles.label.fontStyle = styleOverride;
+            EditorStyles.label.fontStyle = labelStyle;
 
-            EditorGUI.PrefixLabel(GetRect(), GUIUtility.GetControlID(FocusType.Passive), lLabel);
+            EditorGUI.PrefixLabel(GetRect(), GUIUtility.GetControlID(FocusType.Passive), label);
 
             EditorStyles.label.fontStyle = startingStyle;
 
@@ -198,52 +198,52 @@ namespace CodeBoost.Unity.Extensions
         /// <summary>
         /// Draws a property.
         /// </summary>
-        public void DrawProperty(SerializedProperty prop) => DrawProperty(prop, lLabel: "", indent: 0);
+        public void DrawProperty(SerializedProperty serializedProperty) => DrawProperty(serializedProperty, label: "", indent: 0);
 
         /// <summary>
         /// Draws a property.
         /// </summary>
-        public void DrawProperty(SerializedProperty prop, string label) => DrawProperty(prop, new GUIContent(label), EditorStyles.label.fontStyle, indent: 0);
+        public void DrawProperty(SerializedProperty serializedProperty, string label) => DrawProperty(serializedProperty, new GUIContent(label), EditorStyles.label.fontStyle, indent: 0);
 
         /// <summary>
         /// Draws a property.
         /// </summary>
-        public void DrawProperty(SerializedProperty prop, GUIContent content) => DrawProperty(prop, content, EditorStyles.label.fontStyle, indent: 0);
+        public void DrawProperty(SerializedProperty serializedProperty, GUIContent label) => DrawProperty(serializedProperty, label, EditorStyles.label.fontStyle, indent: 0);
 
         /// <summary>
         /// Draws a property.
         /// </summary>
-        public void DrawProperty(SerializedProperty prop, int indent) => DrawProperty(prop, lLabel: "", indent);
+        public void DrawProperty(SerializedProperty serializedProperty, int indent) => DrawProperty(serializedProperty, label: "", indent);
 
         /// <summary>
         /// Draws a property.
         /// </summary>
-        public void DrawProperty(SerializedProperty prop, string lLabel, int indent) => DrawProperty(prop, lLabel, EditorStyles.label.fontStyle, indent);
+        public void DrawProperty(SerializedProperty serializedProperty, string label, int indent) => DrawProperty(serializedProperty, label, EditorStyles.label.fontStyle, indent);
 
         /// <summary>
         /// Draws a property.
         /// </summary>
-        public void DrawProperty(SerializedProperty prop, GUIContent content, int indent) => DrawProperty(prop, content, EditorStyles.label.fontStyle, indent);
+        public void DrawProperty(SerializedProperty serializedProperty, GUIContent label, int indent) => DrawProperty(serializedProperty, label, EditorStyles.label.fontStyle, indent);
 
         /// <summary>
         /// Draws a property.
         /// </summary>
-        public void DrawProperty(SerializedProperty prop, GUIContent content, FontStyle labelStyle) => DrawProperty(prop, content, labelStyle, indent: 0);
+        public void DrawProperty(SerializedProperty serializedProperty, GUIContent label, FontStyle labelStyle) => DrawProperty(serializedProperty, label, labelStyle, indent: 0);
 
         /// <summary>
         /// Draws a property.
         /// </summary>
-        public void DrawProperty(SerializedProperty prop, string lLabel, FontStyle labelStyle, int indent)
+        public void DrawProperty(SerializedProperty serializedProperty, string label, FontStyle labelStyle, int indent)
         {
-            GUIContent content = lLabel == "" ? default : new GUIContent(lLabel);
+            GUIContent content = label == "" ? default : new GUIContent(label);
 
-            DrawProperty(prop, content, labelStyle, indent);
+            DrawProperty(serializedProperty, content, labelStyle, indent);
         }
 
         /// <summary>
         /// Draws a property.
         /// </summary>
-        public void DrawProperty(SerializedProperty prop, GUIContent content, FontStyle labelStyle, int indent)
+        public void DrawProperty(SerializedProperty serializedProperty, GUIContent label, FontStyle labelStyle, int indent)
         {
             PropertiesDrawn++;
 
@@ -252,7 +252,7 @@ namespace CodeBoost.Unity.Extensions
             FontStyle startingStyle = EditorStyles.label.fontStyle;
             EditorStyles.label.fontStyle = labelStyle;
 
-            EditorGUI.PropertyField(GetRect(), prop, content);
+            EditorGUI.PropertyField(GetRect(), serializedProperty, label);
 
             EditorStyles.label.fontStyle = startingStyle;
 

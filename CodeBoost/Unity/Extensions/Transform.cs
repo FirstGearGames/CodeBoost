@@ -14,9 +14,9 @@ namespace CodeBoost.Unity.Extensions
         /// Returns the sizeDelta halved.
         /// </summary>
         /// <param name = "considerScale"> True to multiple values by UnityRectTransform scale. </param>
-        public static Vector2 HalfSizeDelta(this RectTransform rectTransform, bool useScale = false)
+        public static Vector2 HalfSizeDelta(this RectTransform rectTransform, bool isScaled = false)
         {
-            Vector2 sizeDelta = useScale ? rectTransform.SizeDeltaScaled() : rectTransform.sizeDelta;
+            Vector2 sizeDelta = isScaled ? rectTransform.SizeDeltaScaled() : rectTransform.sizeDelta;
             return sizeDelta / 2f;
         }
 
@@ -78,10 +78,10 @@ namespace CodeBoost.Unity.Extensions
         /// <summary>
         /// Destroys all children under the specified Transform.
         /// </summary>
-        public static void DestroyChildren(this Transform t, bool destroyImmediately = false)
+        public static void DestroyChildren(this Transform t, bool isImmediate = false)
         {
             // If destroying immediately then the iteration needs to occur only on the top-most children.
-            if (destroyImmediately)
+            if (isImmediate)
             {
                 List<Transform> children = ListPool<Transform>.Rent();
                 int childCount = t.childCount;
@@ -105,12 +105,12 @@ namespace CodeBoost.Unity.Extensions
         /// <summary>
         /// Destroys all children of the specified type under the specified Transform.
         /// </summary>
-        public static void DestroyChildren<T0>(this Transform t, bool destroyImmediately = false) where T0 : MonoBehaviour
+        public static void DestroyChildren<T0>(this Transform t, bool isImmediate = false) where T0 : MonoBehaviour
         {
             T0[] children = t.GetComponentsInChildren<T0>();
             foreach (T0 child in children)
             {
-                if (destroyImmediately)
+                if (isImmediate)
                     Object.DestroyImmediate(child.gameObject);
                 else
                     Object.Destroy(child.gameObject);
@@ -123,11 +123,11 @@ namespace CodeBoost.Unity.Extensions
         /// <typeparam name = "T"> </typeparam>
         /// <param name = "results"> </param>
         /// <param name = "parent"> </param>
-        /// <param name = "includeParent"> </param>
+        /// <param name = "isParentIncluded"> </param>
         /// <param name = "includeInactive"> </param>
-        public static void GetComponentsInChildren<T0>(this Transform parent, List<T0> results, bool includeParent = true, bool includeInactive = false) where T0 : Component
+        public static void GetComponentsInChildren<T0>(this Transform parent, List<T0> results, bool isParentIncluded = true, bool includeInactive = false) where T0 : Component
         {
-            if (!includeParent)
+            if (!isParentIncluded)
             {
                 List<T0> current = ListPool<T0>.Rent();
                 for (int i = 0; i < parent.childCount; i++)
@@ -147,17 +147,17 @@ namespace CodeBoost.Unity.Extensions
         /// <summary>
         /// Returns the position of this Transform.
         /// </summary>
-        public static Vector3 GetPosition(this Transform t, bool localSpace)
+        public static Vector3 GetPosition(this Transform t, bool isLocalSpace)
         {
-            return localSpace ? t.localPosition : t.position;
+            return isLocalSpace ? t.localPosition : t.position;
         }
 
         /// <summary>
         /// Returns the rotation of this Transform.
         /// </summary>
-        public static Quaternion GetRotation(this Transform t, bool localSpace)
+        public static Quaternion GetRotation(this Transform t, bool isLocalSpace)
         {
-            return localSpace ? t.localRotation : t.rotation;
+            return isLocalSpace ? t.localRotation : t.rotation;
         }
 
         /// <summary>
@@ -172,26 +172,26 @@ namespace CodeBoost.Unity.Extensions
         /// Sets the position of this Transform.
         /// </summary>
         /// <param name = "t"> </param>
-        /// <param name = "localSpace"> </param>
-        public static void SetPosition(this Transform t, bool localSpace, Vector3 pos)
+        /// <param name = "isLocalSpace"> </param>
+        public static void SetPosition(this Transform t, bool isLocalSpace, Vector3 position)
         {
-            if (localSpace)
-                t.localPosition = pos;
+            if (isLocalSpace)
+                t.localPosition = position;
             else
-                t.position = pos;
+                t.position = position;
         }
 
         /// <summary>
         /// Sets the position of this Transform.
         /// </summary>
         /// <param name = "t"> </param>
-        /// <param name = "localSpace"> </param>
-        public static void SetRotation(this Transform t, bool localSpace, Quaternion rot)
+        /// <param name = "isLocalSpace"> </param>
+        public static void SetRotation(this Transform t, bool isLocalSpace, Quaternion rotation)
         {
-            if (localSpace)
-                t.localRotation = rot;
+            if (isLocalSpace)
+                t.localRotation = rotation;
             else
-                t.rotation = rot;
+                t.rotation = rotation;
         }
 
         /// <summary>
