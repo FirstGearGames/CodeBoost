@@ -11,7 +11,7 @@ public static class EnumerableExtensions
     /// Casts each item in the collection to a string and returns all values joined by the delimiter.
     /// </summary>
     /// <returns>The concatenated string of all items separated by the delimiter, or an empty string if the collection is null.</returns>
-    public static string ToString<T0>(this IEnumerable<T0> thisValue, string delimiter = ", ")
+    public static string ToJoinedString<T0>(this IEnumerable<T0> thisValue, string delimiter = ", ")
     {
         if (thisValue is null)
             return string.Empty;
@@ -34,6 +34,13 @@ public static class EnumerableExtensions
 
         return result;
     }
+
+    /// <summary>
+    /// The former name of <see cref="ToJoinedString{T0}"/>.
+    /// </summary>
+    /// <returns>The concatenated string of all items separated by the delimiter, or an empty string if the collection is null.</returns>
+    [Obsolete("ToString was renamed to ToJoinedString; use ToJoinedString instead.")]
+    public static string ToString<T0>(this IEnumerable<T0> thisValue, string delimiter = ", ") => thisValue.ToJoinedString(delimiter);
 
     /// <summary>
     /// Calls Dispose on each element within the collection.

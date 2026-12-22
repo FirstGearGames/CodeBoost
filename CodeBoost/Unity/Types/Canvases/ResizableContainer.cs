@@ -25,16 +25,16 @@ namespace CodeBoost.Unity.Types.Canvases
         /// Sets a size, and resizes if needed. Other transform values must be set separately using inherited methods.
         /// </summary>
         /// <param name = "size"> New size to use. </param>
-        /// <param name = "ignoreSizeLimits"> True to ignore serialized Size limits. </param>
-        public void SetSizeAndShow(Vector2 size, bool ignoreSizeLimits = false)
+        /// <param name = "areSizeLimitsIgnored"> True to ignore serialized Size limits. </param>
+        public void SetSizeAndShow(Vector2 size, bool areSizeLimitsIgnored = false)
         {
-            ResizeAndShow(size, ignoreSizeLimits);
+            ResizeAndShow(size, areSizeLimitsIgnored);
         }
 
         /// <summary>
         /// Resizes this canvas.
         /// </summary>
-        protected virtual void ResizeAndShow(Vector2 desiredSize, bool ignoreSizeLimits)
+        protected virtual void ResizeAndShow(Vector2 desiredSize, bool areSizeLimitsIgnored)
         {
             float widthRequired = desiredSize.x;
             float heightRequired = desiredSize.y;

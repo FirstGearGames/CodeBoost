@@ -1,3 +1,5 @@
+using System;
+
 namespace CodeBoost.Logging;
 
 /// <summary>
@@ -27,10 +29,15 @@ public class LoggerSetting
     /// <summary>
     /// The default settings to use.
     /// </summary>
-    public static readonly LoggerSetting LoggerServiceSetting = new()
+    public static readonly LoggerSetting Default = new()
     {
         DevelopmentBuilds = LoggerLevel.Information,
         Editor = LoggerLevel.Information,
         ReleaseBuilds = LoggerLevel.Error,
     };
+    /// <summary>
+    /// The former name of <see cref="Default"/>.
+    /// </summary>
+    [Obsolete("LoggerServiceSetting was renamed to Default; use Default instead.")]
+    public static LoggerSetting LoggerServiceSetting => Default;
 }

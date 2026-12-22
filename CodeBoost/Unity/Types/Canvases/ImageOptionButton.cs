@@ -9,7 +9,10 @@ using UnityEngine.UI;
 namespace CodeBoost.Unity.Types.Canvases
 {
     // ReSharper disable once ClassWithVirtualMembersNeverInherited.Global
-    public class OptionMenuImageButton : OptionMenuButton
+    /// <summary>
+    /// An OptionButton that also shows the image of its ImageButtonData.
+    /// </summary>
+    public class ImageOptionButton : OptionButton
     {
         /// <summary>
         /// The Image component to show the image on.

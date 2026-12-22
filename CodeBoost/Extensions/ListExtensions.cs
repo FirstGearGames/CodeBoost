@@ -33,7 +33,7 @@ public static class ListExtensions
     /// Removes the first entry from the collection and returns it.
     /// </summary>
     /// <returns>The first entry in the collection, or default if the collection is null or empty.</returns>
-    public static T0? RemoveAndReturnFirst<T0>(this List<T0> list)
+    public static T0? GetAndRemoveFirstValue<T0>(this List<T0> list)
     {
         if (list is null || list.Count == 0)
             return default;
@@ -65,6 +65,13 @@ public static class ListExtensions
         #pragma warning restore CS8602 // Dereference of a possibly null reference.
         #pragma warning restore CS8603 // Possible null reference return.
     }
+
+    /// <summary>
+    /// The former name of <see cref="GetAndRemoveFirstValue{T0}"/>.
+    /// </summary>
+    /// <returns>The first entry in the collection, or default if the collection is null or empty.</returns>
+    [Obsolete("RemoveAndReturnFirst was renamed to GetAndRemoveFirstValue; use GetAndRemoveFirstValue instead.")]
+    public static T0? RemoveAndReturnFirst<T0>(this List<T0> list) => list.GetAndRemoveFirstValue();
       
     /// <summary>
     /// Shuffles the collection.

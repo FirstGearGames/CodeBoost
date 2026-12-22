@@ -2,6 +2,7 @@
 #define UNITY_ENGINE
 #endif
 #if UNITY_ENGINE
+using System;
 using System.Runtime.CompilerServices;
 using CodeBoost.Unity.Extensions;
 using Sirenix.OdinInspector;
@@ -52,20 +53,27 @@ namespace CodeBoost.Unity.Types.Canvases
         private Vector2? _edgeAvoidance;
 
         /// <summary>
-        /// Attaches a GameObject as a child of this object and sets its transform values to default.
+        /// Makes a GameObject a child of this object and sets its local transform values to default.
         /// </summary>
-        /// <param name = "go"> GameObject to attach. </param>
-        public void AttachGameObject(GameObject go)
+        /// <param name = "child"> GameObject to add. </param>
+        public void AddChild(GameObject child)
         {
-            if (go is null)
+            if (child is null)
                 return;
 
-            Transform goT = go.transform;
-            goT.SetParent(transform);
-            goT.localPosition = Vector3.zero;
-            goT.localRotation = Quaternion.identity;
-            goT.localScale = Vector3.one;
+            Transform childTransform = child.transform;
+            childTransform.SetParent(transform);
+            childTransform.localPosition = Vector3.zero;
+            childTransform.localRotation = Quaternion.identity;
+            childTransform.localScale = Vector3.one;
         }
+
+        /// <summary>
+        /// The former name of <see cref="AddChild"/>.
+        /// </summary>
+        /// <param name = "go"> GameObject to add. </param>
+        [Obsolete("AttachGameObject was renamed to AddChild; use AddChild instead.")]
+        public void AttachGameObject(GameObject go) => AddChild(go);
 
         /// <summary>
         /// Shows the container.
@@ -77,9 +85,9 @@ namespace CodeBoost.Unity.Types.Canvases
         /// <param name = "edgeAvoidanceOverride"> How far to keep the RectTransform from the edge. If null serialized avoidance will be used. </param>
         public virtual void Show(Vector3 position, Quaternion rotation, Vector3 scale, Vector2 pivot, Vector2? edgeAvoidanceOverride = null)
         {
-            UpdateEdgeAvoidance(edgeAvoidanceOverride, false);
-            UpdatePivot(pivot, false);
-            UpdatePositionRotationAndScale(position, rotation, scale);
+            SetEdgeAvoidance(edgeAvoidanceOverride, false);
+            SetPivot(pivot, false);
+            SetPositionRotationAndScale(position, rotation, scale);
             base.Show();
         }
 
@@ -121,10 +129,11 @@ namespace CodeBoost.Unity.Types.Canvases
         }
 
         /// <summary>
-        /// Updates the RectTransform pivot.
+        /// The former name of <see cref="SetPivot"/>, which calls it, so an override written against it still runs.
         /// </summary>
         /// <param name = "pivot"> New pivot. </param>
         /// <param name = "move"> True to move the RectTransform after updating. </param>
+        [Obsolete("UpdatePivot was renamed to SetPivot; override or call SetPivot instead.")]
         public virtual void UpdatePivot(Vector2 pivot, bool move = true)
         {
             RectTransform.pivot = pivot;
@@ -133,10 +142,11 @@ namespace CodeBoost.Unity.Types.Canvases
         }
 
         /// <summary>
-        /// Updates to a new position.
+        /// The former name of <see cref="SetPosition"/>, which calls it, so an override written against it still runs.
         /// </summary>
         /// <param name = "position"> Next position. </param>
         /// <param name = "move"> True to move towards new position. </param>
+        [Obsolete("UpdatePosition was renamed to SetPosition; override or call SetPosition instead.")]
         public virtual void UpdatePosition(Vector3 position, bool move = true)
         {
             _positionGoal = position;
@@ -145,9 +155,10 @@ namespace CodeBoost.Unity.Types.Canvases
         }
 
         /// <summary>
-        /// Updates to a new rotation.
+        /// The former name of <see cref="SetRotation"/>, which calls it, so an override written against it still runs.
         /// </summary>
         /// <param name = "rotation"> Next rotation. </param>
+        [Obsolete("UpdateRotation was renamed to SetRotation; override or call SetRotation instead.")]
         public virtual void UpdateRotation(Quaternion rotation, bool move = true)
         {
             _rotationGoal = rotation;
@@ -156,10 +167,11 @@ namespace CodeBoost.Unity.Types.Canvases
         }
 
         /// <summary>
-        /// Updates to a new scale.
+        /// The former name of <see cref="SetScale"/>, which calls it, so an override written against it still runs.
         /// </summary>
         /// <param name = "scale"> Next scale. </param>
         /// <param name = "move"> True to move the RectTransform after updating. </param>
+        [Obsolete("UpdateScale was renamed to SetScale; override or call SetScale instead.")]
         public virtual void UpdateScale(Vector3 scale, bool move = true)
         {
             _scaleGoal = scale;
@@ -168,43 +180,140 @@ namespace CodeBoost.Unity.Types.Canvases
         }
 
         /// <summary>
-        /// Updates to a new position and rotation.
+        /// The former name of <see cref="SetPositionAndRotation"/>, which calls it, so an override written against it still runs.
         /// </summary>
         /// <param name = "position"> Next position. </param>
         /// <param name = "rotation"> Next rotation. </param>
         /// <param name = "move"> True to move the RectTransform after updating. </param>
+        [Obsolete("UpdatePositionAndRotation was renamed to SetPositionAndRotation; override or call SetPositionAndRotation instead.")]
         public virtual void UpdatePositionAndRotation(Vector3 position, Quaternion rotation, bool move = true)
         {
-            UpdatePosition(position, false);
-            UpdateRotation(rotation, false);
+            SetPosition(position, false);
+            SetRotation(rotation, false);
             if (move)
                 Move();
         }
 
         /// <summary>
-        /// Updates to a new position, rotation, and scale.
+        /// The former name of <see cref="SetPositionRotationAndScale"/>, which calls it, so an override written against it still runs.
         /// </summary>
         /// <param name = "position"> Next position. </param>
         /// <param name = "rotation"> Next rotation. </param>
         /// <param name = "scale"> Next scale. </param>
         /// <param name = "move"> True to move the RectTransform after updating. </param>
+        [Obsolete("UpdatePositionRotationAndScale was renamed to SetPositionRotationAndScale; override or call SetPositionRotationAndScale instead.")]
         public virtual void UpdatePositionRotationAndScale(Vector3 position, Quaternion rotation, Vector3 scale, bool move = true)
         {
-            UpdatePositionAndRotation(position, rotation, false);
-            UpdateScale(scale, false);
+            SetPositionAndRotation(position, rotation, false);
+            SetScale(scale, false);
             Move();
         }
 
         /// <summary>
-        /// Updates how much edge avoidance to use. When null, the serialized values are used.
+        /// The former name of <see cref="SetEdgeAvoidance"/>, which calls it, so an override written against it still runs.
         /// </summary>
         /// <param name = "edgeAvoidanceOverride"> How far to keep the RectTransform from the edge. If null serialized avoidance will be used. </param>
         /// <param name = "move"> True to move the RectTransform after updating. </param>
+        [Obsolete("UpdateEdgeAvoidance was renamed to SetEdgeAvoidance; override or call SetEdgeAvoidance instead.")]
         public virtual void UpdateEdgeAvoidance(Vector2? edgeAvoidanceOverride = null, bool move = true)
         {
             _edgeAvoidance = edgeAvoidanceOverride.HasValue ? edgeAvoidanceOverride.Value : EdgeAvoidance;
             if (move)
                 Move();
+        }
+
+        /// <summary>
+        /// Sets the RectTransform pivot.
+        /// </summary>
+        /// <param name = "pivot"> New pivot. </param>
+        /// <param name = "move"> True to move the RectTransform after setting. </param>
+        public virtual void SetPivot(Vector2 pivot, bool move = true)
+        {
+            // Runs an override of the old name until it moves here.
+#pragma warning disable CS0618
+            UpdatePivot(pivot, move);
+#pragma warning restore CS0618
+        }
+
+        /// <summary>
+        /// Sets a new position.
+        /// </summary>
+        /// <param name = "position"> Next position. </param>
+        /// <param name = "move"> True to move the RectTransform after setting. </param>
+        public virtual void SetPosition(Vector3 position, bool move = true)
+        {
+            // Runs an override of the old name until it moves here.
+#pragma warning disable CS0618
+            UpdatePosition(position, move);
+#pragma warning restore CS0618
+        }
+
+        /// <summary>
+        /// Sets a new rotation.
+        /// </summary>
+        /// <param name = "rotation"> Next rotation. </param>
+        /// <param name = "move"> True to move the RectTransform after setting. </param>
+        public virtual void SetRotation(Quaternion rotation, bool move = true)
+        {
+            // Runs an override of the old name until it moves here.
+#pragma warning disable CS0618
+            UpdateRotation(rotation, move);
+#pragma warning restore CS0618
+        }
+
+        /// <summary>
+        /// Sets a new scale.
+        /// </summary>
+        /// <param name = "scale"> Next scale. </param>
+        /// <param name = "move"> True to move the RectTransform after setting. </param>
+        public virtual void SetScale(Vector3 scale, bool move = true)
+        {
+            // Runs an override of the old name until it moves here.
+#pragma warning disable CS0618
+            UpdateScale(scale, move);
+#pragma warning restore CS0618
+        }
+
+        /// <summary>
+        /// Sets a new position and rotation.
+        /// </summary>
+        /// <param name = "position"> Next position. </param>
+        /// <param name = "rotation"> Next rotation. </param>
+        /// <param name = "move"> True to move the RectTransform after setting. </param>
+        public virtual void SetPositionAndRotation(Vector3 position, Quaternion rotation, bool move = true)
+        {
+            // Runs an override of the old name until it moves here.
+#pragma warning disable CS0618
+            UpdatePositionAndRotation(position, rotation, move);
+#pragma warning restore CS0618
+        }
+
+        /// <summary>
+        /// Sets a new position, rotation, and scale.
+        /// </summary>
+        /// <param name = "position"> Next position. </param>
+        /// <param name = "rotation"> Next rotation. </param>
+        /// <param name = "scale"> Next scale. </param>
+        /// <param name = "move"> True to move the RectTransform after setting. </param>
+        public virtual void SetPositionRotationAndScale(Vector3 position, Quaternion rotation, Vector3 scale, bool move = true)
+        {
+            // Runs an override of the old name until it moves here.
+#pragma warning disable CS0618
+            UpdatePositionRotationAndScale(position, rotation, scale, move);
+#pragma warning restore CS0618
+        }
+
+        /// <summary>
+        /// Sets how much edge avoidance to use. When null, the serialized values are used.
+        /// </summary>
+        /// <param name = "edgeAvoidanceOverride"> How far to keep the RectTransform from the edge. If null serialized avoidance will be used. </param>
+        /// <param name = "move"> True to move the RectTransform after setting. </param>
+        public virtual void SetEdgeAvoidance(Vector2? edgeAvoidanceOverride = null, bool move = true)
+        {
+            // Runs an override of the old name until it moves here.
+#pragma warning disable CS0618
+            UpdateEdgeAvoidance(edgeAvoidanceOverride, move);
+#pragma warning restore CS0618
         }
 
         /// <summary>

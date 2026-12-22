@@ -1,4 +1,5 @@
-﻿using System.Numerics;
+﻿using System;
+using System.Numerics;
 using System.Runtime.CompilerServices;
 
 namespace CodeBoost.Extensions;
@@ -27,7 +28,13 @@ public static class Vector2Extensions
     /// Returns true if the squared distance between the two values is equal to or less than the tolerance.
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool IsWithinSquaredDistance(this Vector2 a, Vector2 b, float tolerance = 0.01f) => Vector2.DistanceSquared(a, b) <= tolerance;
+    public static bool IsWithinDistanceSquared(this Vector2 a, Vector2 b, float tolerance = 0.01f) => Vector2.DistanceSquared(a, b) <= tolerance;
+
+    /// <summary>
+    /// The former name of <see cref="IsWithinDistanceSquared"/>.
+    /// </summary>
+    [Obsolete("IsWithinSquaredDistance was renamed to IsWithinDistanceSquared; use IsWithinDistanceSquared instead.")]
+    public static bool IsWithinSquaredDistance(this Vector2 a, Vector2 b, float tolerance = 0.01f) => a.IsWithinDistanceSquared(b, tolerance);
 
     /// <summary>
     /// Returns true if any values within the Vector2 are NaN.

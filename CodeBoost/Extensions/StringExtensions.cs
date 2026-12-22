@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System;
+using System.Text;
 using CodeBoost.Performance;
 
 namespace CodeBoost.Extensions;
@@ -132,7 +133,7 @@ public static partial class StringExtensions
     /// <param name="value">String to convert.</param>
     /// <param name="bytesWritten">Receives the number of bytes written to the buffer.</param>
     /// <returns>The pooled byte array containing the converted string.</returns>
-    public static byte[] ToBytesNonAllocated(this string value, out int bytesWritten)
+    public static byte[] ToPooledBytes(this string value, out int bytesWritten)
     {
         int valueLength = value.Length;
         UTF8Encoding encoding = Utf8EncodingPool.Rent();
@@ -161,6 +162,15 @@ public static partial class StringExtensions
             Utf8EncodingPool.Return(encoding);
         }
     }
+
+    /// <summary>
+    /// The former name of <see cref="ToPooledBytes"/>.
+    /// </summary>
+    /// <param name="value">String to convert.</param>
+    /// <param name="bytesWritten">Receives the number of bytes written to the buffer.</param>
+    /// <returns>The pooled byte array containing the converted string.</returns>
+    [Obsolete("ToBytesNonAllocated was renamed to ToPooledBytes; use ToPooledBytes instead.")]
+    public static byte[] ToBytesNonAllocated(this string value, out int bytesWritten) => value.ToPooledBytes(out bytesWritten);
         
     /// <summary>
     /// Returns the index of the first letter or digit in the supplied string.

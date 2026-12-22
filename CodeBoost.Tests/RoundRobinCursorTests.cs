@@ -96,21 +96,21 @@ public class RoundRobinCursorTests
     }
 
     [Fact]
-    public void EnsureSweepWindow_ZeroValue_FailsAndLogs()
+    public void TrySetSweepWindow_ZeroValue_FailsAndLogs()
     {
         RoundRobinCursor<int> cursor = new(new List<int> { 1 }, 1000u);
 
-        bool isUpdated = cursor.EnsureSweepWindow(0u);
+        bool isUpdated = cursor.TrySetSweepWindow(0u);
 
         Assert.False(isUpdated);
     }
 
     [Fact]
-    public void EnsureSweepWindow_NonZero_Succeeds()
+    public void TrySetSweepWindow_NonZero_Succeeds()
     {
         RoundRobinCursor<int> cursor = new(new List<int> { 1 }, 1000u);
 
-        bool isUpdated = cursor.EnsureSweepWindow(500u);
+        bool isUpdated = cursor.TrySetSweepWindow(500u);
 
         Assert.True(isUpdated);
     }

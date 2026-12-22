@@ -1,4 +1,6 @@
-﻿namespace CodeBoost.Extensions;
+﻿using System;
+
+namespace CodeBoost.Extensions;
 
 public static partial class StringExtensions
 {
@@ -14,12 +16,20 @@ public static partial class StringExtensions
     /// </summary>
     /// <returns>The stable 16 bit hash of the value.</returns>
     /// <param name = "value"> Text. </param>
-    public static ushort GetStableHashUi16(this string value)
+    public static ushort GetStableHashUInt16(this string value)
     {
-        uint hash32 = value.GetStableHashUi32();
+        uint hash32 = value.GetStableHashUInt32();
 
         return (ushort)((hash32 >> 16) ^ hash32);
     }
+
+    /// <summary>
+    /// The former name of <see cref="GetStableHashUInt16"/>.
+    /// </summary>
+    /// <returns>The stable 16 bit hash of the value.</returns>
+    /// <param name = "value"> Text. </param>
+    [Obsolete("GetStableHashUi16 was renamed to GetStableHashUInt16; use GetStableHashUInt16 instead.")]
+    public static ushort GetStableHashUi16(this string value) => value.GetStableHashUInt16();
 
     /// <summary>
     /// Computes a non-cryptographic stable hash code that always returns the same hash for the same string.
@@ -28,7 +38,7 @@ public static partial class StringExtensions
     /// </summary>
     /// <returns>The stable 32 bit hash of the value.</returns>
     /// <param name = "value"> Text. </param>
-    public static uint GetStableHashUi32(this string value)
+    public static uint GetStableHashUInt32(this string value)
     {
         unchecked
         {
@@ -43,6 +53,14 @@ public static partial class StringExtensions
             return hash;
         }
     }
+
+    /// <summary>
+    /// The former name of <see cref="GetStableHashUInt32"/>.
+    /// </summary>
+    /// <returns>The stable 32 bit hash of the value.</returns>
+    /// <param name = "value"> Text. </param>
+    [Obsolete("GetStableHashUi32 was renamed to GetStableHashUInt32; use GetStableHashUInt32 instead.")]
+    public static uint GetStableHashUi32(this string value) => value.GetStableHashUInt32();
 
     /// <summary>
     /// Computes a non-cryptographic stable hash code that always returns the same hash for the same string.

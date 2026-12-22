@@ -9,11 +9,11 @@ namespace CodeBoost.Logging;
 public class ConsoleLogger : ILogger
 {
     /// <inheritdoc/>
-    public LoggerSetting GetLoggerSetting() => LoggerSetting.LoggerServiceSetting;
+    public LoggerSetting GetLoggerSetting() => LoggerSetting.Default;
 
     /// <inheritdoc/>
-    /// <remarks>False, because nothing else adds a stacktrace to what this logger writes, so a development build traces every message here.</remarks>
-    public bool DisableUnconditionalDevelopmentStacktrace() => false;
+    /// <remarks>True, because nothing else adds a stack trace to what this logger writes, so a development build traces every message here.</remarks>
+    public bool IsUnconditionalDevelopmentStackTraceEnabled() => true;
 
     /// <inheritdoc/>
     public void LogInformation(string message) => Console.WriteLine($"Information :: {Logger.AddStackTraceIfDevelopment(message)}");

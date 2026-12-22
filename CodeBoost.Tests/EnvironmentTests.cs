@@ -19,7 +19,7 @@ public class EnvironmentTests
         public bool IsBrowserBuildValue;
         public int QuitCallCount;
 
-        public event IApplicationState.FocusChangeEventHandler? FocusChanged;
+        public event IApplicationState.FocusChangedHandler? FocusChanged;
 
         public bool IsQuitting() => IsQuittingValue;
         public bool IsPlaying() => IsPlayingValue;
@@ -62,7 +62,7 @@ public class EnvironmentTests
         public LoggerSetting GetLoggerSetting() => _loggerSetting;
 
         /// <inheritdoc/>
-        public bool DisableUnconditionalDevelopmentStacktrace() => true;
+        public bool IsUnconditionalDevelopmentStackTraceEnabled() => false;
 
         /// <inheritdoc/>
         public void LogInformation(string message) => Count(message);
@@ -348,13 +348,13 @@ public class EnvironmentTests
     }
 
     [Fact]
-    public void ApplicationState_DelegatesIsDevelopmentBuild()
+    public void ApplicationState_DelegatesIsDevelopment()
     {
         MockApplicationState mock = new() { IsDevelopmentValue = true };
 
         RunWithMock(mock, () =>
         {
-            Assert.True(ApplicationState.IsDevelopmentBuild());
+            Assert.True(ApplicationState.IsDevelopment());
         });
     }
 
@@ -375,7 +375,7 @@ public class EnvironmentTests
         MockApplicationState mock = new();
         bool? capturedFocus = null;
 
-        IApplicationState.FocusChangeEventHandler handler = isFocused => capturedFocus = isFocused;
+        IApplicationState.FocusChangedHandler handler = isFocused => capturedFocus = isFocused;
         ApplicationState.FocusChanged += handler;
 
         try

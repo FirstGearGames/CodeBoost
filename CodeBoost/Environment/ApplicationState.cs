@@ -1,3 +1,4 @@
+using System;
 using CodeBoost.Extensions;
 
 namespace CodeBoost.Environment;
@@ -30,7 +31,7 @@ public static class ApplicationState
     /// <summary>
     /// Invoked when the application focus state changes.
     /// </summary>
-    public static event IApplicationState.FocusChangeEventHandler FocusChanged;
+    public static event IApplicationState.FocusChangedHandler FocusChanged;
 
     private static void ApplicationState_OnFocusChanged(bool isFocused) => FocusChanged?.Invoke(isFocused);
         
@@ -58,10 +59,17 @@ public static class ApplicationState
     public static bool IsEditor() => ApplicationStateService.IsEditor();
 
     /// <summary>
-    /// Returns whether the application is a build with development or debugging enabled.
+    /// Returns whether the application runs with development or debugging enabled, which includes the editor.
     /// </summary>
-    /// <returns>True if the application is a development or debug build; otherwise false.</returns>
-    public static bool IsDevelopmentBuild() => ApplicationStateService.IsDevelopmentBuild();
+    /// <returns>True in the editor and in a development or debug build; otherwise false.</returns>
+    public static bool IsDevelopment() => ApplicationStateService.IsDevelopment();
+
+    /// <summary>
+    /// The former name of <see cref="IsDevelopment"/>.
+    /// </summary>
+    /// <returns>True in the editor and in a development or debug build; otherwise false.</returns>
+    [Obsolete("IsDevelopmentBuild was renamed to IsDevelopment; use IsDevelopment instead.")]
+    public static bool IsDevelopmentBuild() => IsDevelopment();
 
     /// <summary>
     /// Returns whether the application is a GUI build, such as a client build.

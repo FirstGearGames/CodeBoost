@@ -22,12 +22,12 @@ public class PoolTrackerTests : IDisposable
 {
     public PoolTrackerTests()
     {
-        PoolTracker.EnableTracking();
+        PoolTracker.SetTrackingEnabled(isTrackingEnabled: true);
     }
 
     public void Dispose()
     {
-        PoolTracker.DisableTracking();
+        PoolTracker.SetTrackingEnabled(isTrackingEnabled: false);
     }
 
     [Fact]
@@ -183,7 +183,7 @@ public class PoolTrackerTests : IDisposable
     [Fact]
     public void ReturnTwice_WhileTrackingDisabled_PassesThrough()
     {
-        PoolTracker.DisableTracking();
+        PoolTracker.SetTrackingEnabled(isTrackingEnabled: false);
 
         TrackedThing thing = ObjectPool<TrackedThing>.Rent();
         ObjectPool<TrackedThing>.Return(thing);
@@ -330,12 +330,12 @@ public class PoolTrackerTests : IDisposable
     /// pools. Both were rented before the encoder threw and nothing returned them, so every such string leaked a tracked buffer.
     /// </summary>
     [Fact]
-    public void ToBytesNonAllocated_EncodingThrows_ReturnsTheBufferAndTheEncoding()
+    public void ToPooledBytes_EncodingThrows_ReturnsTheBufferAndTheEncoding()
     {
         UTF8Encoding probeEncoding = Utf8EncodingPool.Rent();
         Utf8EncodingPool.Return(probeEncoding);
 
-        Assert.Throws<EncoderFallbackException>(() => "\uD800".ToBytesNonAllocated(out _));
+        Assert.Throws<EncoderFallbackException>(() => "\uD800".ToPooledBytes(out _));
 
         Assert.Equal(0, PoolTracker.GetRentedCount());
         UTF8Encoding nextEncoding = Utf8EncodingPool.Rent();

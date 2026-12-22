@@ -136,7 +136,7 @@ namespace CodeBoost.Unity.Types.Canvases
             else
             {
                 // Immediately make non-clickable so players cannot hit UI objects as it's fading out.
-                SetCanvasGroupBlockingType(CanvasGroupBlockingType.Block);
+                SetCanvasGroupBlockingType(CanvasGroupBlockingType.Interactable);
                 SetFadeGoal(false);
                 OnHide();
             }
@@ -206,12 +206,12 @@ namespace CodeBoost.Unity.Types.Canvases
             float alpha;
             if (fadingIn)
             {
-                blockingType = CanvasGroupBlockingType.Block;
+                blockingType = CanvasGroupBlockingType.Interactable;
                 alpha = 1f;
             }
             else
             {
-                blockingType = CanvasGroupBlockingType.DoNotBlock;
+                blockingType = CanvasGroupBlockingType.NotInteractable;
                 alpha = 0f;
             }
 

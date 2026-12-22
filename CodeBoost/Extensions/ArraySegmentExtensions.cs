@@ -11,12 +11,19 @@ public static class ArraySegmentExtensions
     /// <summary>
     /// Returns the underlying array of the supplied segment to <see cref="TrackedArrayPool{T0}"/> when it is not null.
     /// </summary>
-    /// <param name="arraySegment">Segment whose underlying array should be returned to the shared pool.</param>
-    public static void PoolArrayIntoShared(this ArraySegment<byte> arraySegment)
+    /// <param name="arraySegment">Segment whose underlying array is returned to <see cref="TrackedArrayPool{T0}"/>.</param>
+    public static void ReturnToTrackedArrayPool(this ArraySegment<byte> arraySegment)
     {
         if (arraySegment.Array is not null)
             TrackedArrayPool<byte>.Return(arraySegment.Array);
     }
+
+    /// <summary>
+    /// The former name of <see cref="ReturnToTrackedArrayPool"/>.
+    /// </summary>
+    /// <param name="arraySegment">Segment whose underlying array is returned to <see cref="TrackedArrayPool{T0}"/>.</param>
+    [Obsolete("PoolArrayIntoShared was renamed to ReturnToTrackedArrayPool; use ReturnToTrackedArrayPool instead.")]
+    public static void PoolArrayIntoShared(this ArraySegment<byte> arraySegment) => arraySegment.ReturnToTrackedArrayPool();
     
     /// <summary>
     /// Gets a non-allocating enumerator for an ArraySegment.

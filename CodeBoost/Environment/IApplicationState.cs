@@ -5,9 +5,13 @@ public interface IApplicationState
     /// <summary>
     /// Invoked when the application focus state changes.
     /// </summary>
-    public event FocusChangeEventHandler? FocusChanged;
+    public event FocusChangedHandler? FocusChanged;
 
-    public delegate void FocusChangeEventHandler(bool isFocused);
+    /// <summary>
+    /// Represents the method that handles the <see cref="FocusChanged"/> event.
+    /// </summary>
+    /// <param name="isFocused">True when the application has gained focus; false when it has lost it.</param>
+    public delegate void FocusChangedHandler(bool isFocused);
 
     /// <summary>
     /// Returns whether the application is quitting.

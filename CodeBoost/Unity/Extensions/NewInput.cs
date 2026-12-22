@@ -3,7 +3,7 @@
 #endif
 #if UNITY_ENGINE
 #if NEW_INPUTSYSTEM
-namespace CodeBoost.Extensions
+namespace CodeBoost.Unity.Extensions
 {
     public static class NewInput
     {

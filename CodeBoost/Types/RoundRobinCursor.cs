@@ -73,7 +73,7 @@ public sealed class RoundRobinCursor<T0> : IPoolResettable
             return;
         }
 
-        if (!EnsureSweepWindow(sweepWindowMilliseconds))
+        if (!TrySetSweepWindow(sweepWindowMilliseconds))
             return;
 
         _items = collection;
@@ -85,7 +85,7 @@ public sealed class RoundRobinCursor<T0> : IPoolResettable
     /// </summary>
     /// <param name="sweepWindowMilliseconds">The new total window, in milliseconds, over which one full pass should occur. Must be greater than zero.</param>
     /// <returns>True when the value is valid and stored; false when the value is invalid and ignored.</returns>
-    public bool EnsureSweepWindow(uint sweepWindowMilliseconds)
+    public bool TrySetSweepWindow(uint sweepWindowMilliseconds)
     {
         if (sweepWindowMilliseconds == 0)
         {
@@ -98,6 +98,14 @@ public sealed class RoundRobinCursor<T0> : IPoolResettable
 
         return true;
     }
+
+    /// <summary>
+    /// The former name of <see cref="TrySetSweepWindow"/>.
+    /// </summary>
+    /// <param name="sweepWindowMilliseconds">The new total window, in milliseconds, over which one full pass should occur. Must be greater than zero.</param>
+    /// <returns>True when the value is valid and stored; false when the value is invalid and ignored.</returns>
+    [Obsolete("EnsureSweepWindow was renamed to TrySetSweepWindow; use TrySetSweepWindow instead.")]
+    public bool EnsureSweepWindow(uint sweepWindowMilliseconds) => TrySetSweepWindow(sweepWindowMilliseconds);
 
     /// <summary>
     /// Yields the next wrap-around batch from the underlying collection, measuring elapsed time from <see cref="DateTime.UtcNow"/> ticks captured between calls.

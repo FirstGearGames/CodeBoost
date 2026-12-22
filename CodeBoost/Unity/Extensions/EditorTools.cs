@@ -7,7 +7,7 @@ using System;
 using UnityEditor;
 using UnityEngine;
 
-namespace CodeBoost.Extensions
+namespace CodeBoost.Unity.Extensions
 {
     public enum EditorLayoutEnableType : byte
     {

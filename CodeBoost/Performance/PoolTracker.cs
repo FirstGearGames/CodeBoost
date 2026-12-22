@@ -17,7 +17,7 @@ namespace CodeBoost.Performance;
 /// </para>
 /// <para>
 /// This state is static because the pools it watches are process-wide, so the instances it tracks have no owning instance.
-/// Call <see cref="EnableTracking"/> at the start of each run and <see cref="DisableTracking"/> at its end.
+/// Call <see cref="SetTrackingEnabled"/> with true at the start of each run and with false at its end.
 /// A leak check sees every rental in the process, so run it only once every peer sharing the process has shut down.
 /// </para>
 /// </remarks>
@@ -67,30 +67,34 @@ public static class PoolTracker
     #endif
 
     /// <summary>
-    /// Clears any previous tracking and starts tracking rentals and returns.
+    /// Starts or stops tracking rentals and returns, clearing everything tracked so far either way.
     /// </summary>
-    public static void EnableTracking()
+    /// <param name="isTrackingEnabled">True to start tracking; false to stop.</param>
+    public static void SetTrackingEnabled(bool isTrackingEnabled)
     {
         lock (TrackedInstancesLock)
         {
+            // Stopping turns tracking off before the clear and starting turns it on after, so nothing is recorded into the sets being dropped.
+            if (!isTrackingEnabled)
+                TrackingEnabled = false;
+
             _pooledInstances = new();
             RentedInstances.Clear();
-            TrackingEnabled = true;
+            TrackingEnabled = isTrackingEnabled;
         }
     }
 
     /// <summary>
-    /// Stops tracking and clears everything tracked.
+    /// The former name of <see cref="SetTrackingEnabled"/> with true.
     /// </summary>
-    public static void DisableTracking()
-    {
-        lock (TrackedInstancesLock)
-        {
-            TrackingEnabled = false;
-            _pooledInstances = new();
-            RentedInstances.Clear();
-        }
-    }
+    [Obsolete("EnableTracking was renamed to SetTrackingEnabled; use SetTrackingEnabled(true) instead.")]
+    public static void EnableTracking() => SetTrackingEnabled(isTrackingEnabled: true);
+
+    /// <summary>
+    /// The former name of <see cref="SetTrackingEnabled"/> with false.
+    /// </summary>
+    [Obsolete("DisableTracking was renamed to SetTrackingEnabled; use SetTrackingEnabled(false) instead.")]
+    public static void DisableTracking() => SetTrackingEnabled(isTrackingEnabled: false);
 
     /// <summary>
     /// Gets the number of instances rented while tracking was enabled that have not been returned.

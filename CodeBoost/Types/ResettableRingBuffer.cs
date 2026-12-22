@@ -38,7 +38,7 @@ public class ResettableRingBuffer<T0> : IPoolResettable, IEnumerable<T0> where T
     /// True if initialized.
     /// </summary>
     [PoolResettableMember]
-    public bool Initialized { get; private set; }
+    public bool IsInitialized { get; private set; }
 
     /// <summary>
     /// The number of entries written. This will never go beyond the capacity but will be less until the capacity is filled.
@@ -98,7 +98,7 @@ public class ResettableRingBuffer<T0> : IPoolResettable, IEnumerable<T0> where T
 
         Clear();
 
-        Initialized = true;
+        IsInitialized = true;
     }
 
     /// <summary>
@@ -107,7 +107,7 @@ public class ResettableRingBuffer<T0> : IPoolResettable, IEnumerable<T0> where T
     /// <param name = "log"> True to log automatic initialization. </param>
     public void Initialize()
     {
-        if (!Initialized)
+        if (!IsInitialized)
         {
             Logger<RingBuffer<T0>>.LogInformation($"Instance has been initialized with a default capacity of [{DefaultCapacity}].");
             Initialize(DefaultCapacity);
@@ -393,7 +393,7 @@ public class ResettableRingBuffer<T0> : IPoolResettable, IEnumerable<T0> where T
             Collection = null;
         }
 
-        Initialized = false;
+        IsInitialized = false;
     }
 
     public void OnRent() { }

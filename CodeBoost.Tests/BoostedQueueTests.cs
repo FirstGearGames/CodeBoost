@@ -210,26 +210,26 @@ public class BoostedQueueTests
     }
 
     [Fact]
-    public void GetIndexOrDefault_OutOfRange_ReturnsDefault()
+    public void GetEntryOrDefault_OutOfRange_ReturnsDefault()
     {
         BoostedQueue<int> queue = new();
 
         queue.Enqueue(1);
 
-        Assert.Equal(0, queue.GetIndexOrDefault(5));
-        Assert.Equal(0, queue.GetIndexOrDefault(-1));
+        Assert.Equal(0, queue.GetEntryOrDefault(5));
+        Assert.Equal(0, queue.GetEntryOrDefault(-1));
     }
 
     [Fact]
-    public void GetIndexOrDefault_InRange_ReturnsValue()
+    public void GetEntryOrDefault_InRange_ReturnsValue()
     {
         BoostedQueue<int> queue = new();
 
         queue.Enqueue(11);
         queue.Enqueue(22);
 
-        Assert.Equal(11, queue.GetIndexOrDefault(0));
-        Assert.Equal(22, queue.GetIndexOrDefault(1));
+        Assert.Equal(11, queue.GetEntryOrDefault(0));
+        Assert.Equal(22, queue.GetEntryOrDefault(1));
     }
 
     [Fact]

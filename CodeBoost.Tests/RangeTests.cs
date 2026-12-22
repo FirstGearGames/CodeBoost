@@ -103,11 +103,11 @@ public class RangeTests
     [InlineData(5u, true)]
     [InlineData(10u, true)]
     [InlineData(11u, false)]
-    public void UIntRange_InRange_ReturnsExpected(uint value, bool isExpected)
+    public void UIntRange_Contains_ReturnsExpected(uint value, bool isExpected)
     {
         UIntRange uintRange = new(2u, 10u);
 
-        Assert.Equal(isExpected, uintRange.InRange(value));
+        Assert.Equal(isExpected, uintRange.Contains(value));
     }
 
     // ── ByteRange ────────────────────────────────────────────────────────
@@ -150,10 +150,10 @@ public class RangeTests
     [InlineData(75, true)]
     [InlineData(100, true)]
     [InlineData(101, false)]
-    public void ByteRange_InRange_ReturnsExpected(byte value, bool isExpected)
+    public void ByteRange_Contains_ReturnsExpected(byte value, bool isExpected)
     {
         ByteRange byteRange = new(50, 100);
 
-        Assert.Equal(isExpected, byteRange.InRange(value));
+        Assert.Equal(isExpected, byteRange.Contains(value));
     }
 }

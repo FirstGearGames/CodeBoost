@@ -301,13 +301,20 @@ public static class Logger
     }
 
     /// <summary>
-    /// Returns whether the active logger disables the unconditional inclusion of a stacktrace in development environments.
+    /// Returns whether the active logger adds a stack trace to every message it writes in a development environment.
     /// </summary>
     /// <remarks>
-    /// Even when unconditional inclusion is disabled, the stacktrace will still be included for higher-level log calls.
+    /// When this is false, the stack trace is still added for higher-level log calls.
     /// </remarks>
-    /// <returns>True when unconditional development stacktraces are suppressed.</returns>
-    public static bool DisableUnconditionalDevelopmentStacktrace() => LoggingService.DisableUnconditionalDevelopmentStacktrace();
+    /// <returns>True when every message written in a development environment carries a stack trace.</returns>
+    public static bool IsUnconditionalDevelopmentStackTraceEnabled() => LoggingService.IsUnconditionalDevelopmentStackTraceEnabled();
+
+    /// <summary>
+    /// The former name of <see cref="IsUnconditionalDevelopmentStackTraceEnabled"/>, which answers the opposite way: this returns true when the stack trace is left off.
+    /// </summary>
+    /// <returns>True when unconditional development stack traces are suppressed.</returns>
+    [Obsolete("DisableUnconditionalDevelopmentStacktrace was renamed to IsUnconditionalDevelopmentStackTraceEnabled, which returns the opposite value; use IsUnconditionalDevelopmentStackTraceEnabled instead.")]
+    public static bool DisableUnconditionalDevelopmentStacktrace() => !IsUnconditionalDevelopmentStackTraceEnabled();
     /// <summary>
     /// Returns whether logging at <paramref name="loggerLevel"/> is currently enabled. Inspect this before formatting an interpolated argument for <see cref="Log(Type, LoggerLevel, string, string)"/> so the formatting can be skipped when logging is disabled.
     /// </summary>
@@ -555,10 +562,10 @@ public static class Logger
     /// <returns>The original or annotated message, depending on the build configuration.</returns>
     public static string AddStackTraceIfDevelopment(string message)
     {
-        if (!ApplicationState.IsDevelopmentBuild())
+        if (!ApplicationState.IsDevelopment())
             return message;
 
-        if (DisableUnconditionalDevelopmentStacktrace())
+        if (!IsUnconditionalDevelopmentStackTraceEnabled())
             return message;
 
         return AddStackTrace(message);

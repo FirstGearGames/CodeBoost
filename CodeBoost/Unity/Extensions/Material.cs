@@ -4,7 +4,7 @@
 #if UNITY_ENGINE
 using UnityEngine;
 
-namespace CodeBoost.Extensions
+namespace CodeBoost.Unity.Extensions
 {
     public static class MaterialExtensions
     {

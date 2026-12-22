@@ -58,7 +58,7 @@ namespace CodeBoost.Unity.Extensions
             // If to also include DontDestroyOnLoadRoot.
             if (includeDDOL)
             {
-                GameObject dontDestroyOnLoadObject = DontDestroyOnLoadRoot.GetDontDestroyOnLoadRoot().gameObject;
+                GameObject dontDestroyOnLoadObject = DontDestroyOnLoadRoot.GetOrCreateInstance().gameObject;
                 results.AddRange(dontDestroyOnLoadObject.GetComponentsInChildren<T0>(includeInactive));
             }
 

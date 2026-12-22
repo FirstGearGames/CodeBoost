@@ -193,18 +193,19 @@ public static class EnumExtensions
     /// <remarks>The type comparison is not checked.</remarks>
     public static bool HasAnyFlagUnsafe<T0>(this T0 thisValue, T0 flagsToCheck) where T0 : Enum
     {
-        if (!thisValue.ToUInt64Unsafe(out ulong valueAsUInt64))
+        if (!thisValue.TryGetUInt64Unsafe(out ulong valueAsUInt64))
             return false;
-        if (!flagsToCheck.ToUInt64Unsafe(out ulong flagsAsUInt64))
+        if (!flagsToCheck.TryGetUInt64Unsafe(out ulong flagsAsUInt64))
             return false;
 
         return (valueAsUInt64 & flagsAsUInt64) != 0;
     }
 
     /// <summary>
-    /// Converts a value to a UInt64 using an approach optimized over Convert.
+    /// Reads the value of an enum as a UInt64 using an approach optimized over Convert.
     /// </summary>
-    public static bool ToUInt64Unsafe<T0>(this T0 thisValue, out ulong result) where T0 : Enum
+    /// <returns>True when the enum's size is 1, 2, 4 or 8 bytes and <paramref name="result"/> holds its value; otherwise false.</returns>
+    public static bool TryGetUInt64Unsafe<T0>(this T0 thisValue, out ulong result) where T0 : Enum
     {
         int size = Unsafe.SizeOf<T0>();
 
@@ -227,4 +228,11 @@ public static class EnumExtensions
                 return false;
         }
     }
+
+    /// <summary>
+    /// The former name of <see cref="TryGetUInt64Unsafe{T0}"/>.
+    /// </summary>
+    /// <returns>True when the enum's size is 1, 2, 4 or 8 bytes and <paramref name="result"/> holds its value; otherwise false.</returns>
+    [Obsolete("ToUInt64Unsafe was renamed to TryGetUInt64Unsafe; use TryGetUInt64Unsafe instead.")]
+    public static bool ToUInt64Unsafe<T0>(this T0 thisValue, out ulong result) where T0 : Enum => thisValue.TryGetUInt64Unsafe(out result);
 }

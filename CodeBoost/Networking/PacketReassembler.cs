@@ -417,7 +417,7 @@ public sealed class PacketReassembler : IPoolResettable
             if (_segments is not null)
             {
                 foreach (ArraySegment<byte> arraySegment in _segments)
-                    arraySegment.PoolArrayIntoShared();
+                    arraySegment.ReturnToTrackedArrayPool();
 
                 ListPool<ArraySegment<byte>>.ReturnAndNullifyReference(ref _segments);
             }

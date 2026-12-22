@@ -356,7 +356,7 @@ namespace CodeBoost.Unity.Types
                 return _instance;
 
             GameObject poolObject = new("Prefab Pool");
-            poolObject.transform.SetParent(DontDestroyOnLoadRoot.GetDontDestroyOnLoadRoot().transform, worldPositionStays: false);
+            poolObject.transform.SetParent(DontDestroyOnLoadRoot.GetOrCreateInstance().transform, worldPositionStays: false);
             _instance = poolObject.AddComponent<PrefabPool>();
 
             return _instance;

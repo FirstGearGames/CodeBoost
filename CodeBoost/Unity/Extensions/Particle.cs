@@ -2,9 +2,10 @@
 #define UNITY_ENGINE
 #endif
 #if UNITY_ENGINE
+using System;
 using UnityEngine;
 
-namespace CodeBoost.Extensions
+namespace CodeBoost.Unity.Extensions
 {
     public static class ParticleExtensions
     {
@@ -96,11 +97,11 @@ namespace CodeBoost.Extensions
         }
 
         /// <summary>
-        /// Returns the longest time required for all systems to stop.
+        /// Returns the longest time, in seconds, any of the systems needs to play out its current cycle.
         /// </summary>
-        /// <param name = "systems"> </param>
-        /// <returns>Returns the longest time required for all systems to stop.</returns>
-        public static float ReturnLongestCycle(ParticleSystem[] systems)
+        /// <param name = "systems"> The systems to check. </param>
+        /// <returns>The longest remaining play-out time in seconds.</returns>
+        public static float GetLongestPlayOutSeconds(ParticleSystem[] systems)
         {
             float longestPlayTime = 0f;
             for (int i = 0; i < systems.Length; i++)
@@ -111,6 +112,14 @@ namespace CodeBoost.Extensions
 
             return longestPlayTime;
         }
+
+        /// <summary>
+        /// The former name of <see cref="GetLongestPlayOutSeconds"/>.
+        /// </summary>
+        /// <param name = "systems"> The systems to check. </param>
+        /// <returns>The longest remaining play-out time in seconds.</returns>
+        [Obsolete("ReturnLongestCycle was renamed to GetLongestPlayOutSeconds; use GetLongestPlayOutSeconds instead.")]
+        public static float ReturnLongestCycle(ParticleSystem[] systems) => GetLongestPlayOutSeconds(systems);
     }
 }
 

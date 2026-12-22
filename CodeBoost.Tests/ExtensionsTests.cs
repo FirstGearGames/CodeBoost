@@ -73,19 +73,19 @@ public class ExtensionsTests
     }
 
     [Fact]
-    public void RemoveAndReturnFirst_Empty_ReturnsDefault()
+    public void GetAndRemoveFirstValue_Empty_ReturnsDefault()
     {
         List<int> list = new();
 
-        Assert.Equal(0, list.RemoveAndReturnFirst());
+        Assert.Equal(0, list.GetAndRemoveFirstValue());
     }
 
     [Fact]
-    public void RemoveAndReturnFirst_NonEmpty_RemovesFirst()
+    public void GetAndRemoveFirstValue_NonEmpty_RemovesFirst()
     {
         List<int> list = [1, 2, 3];
 
-        Assert.Equal(1, list.RemoveAndReturnFirst());
+        Assert.Equal(1, list.GetAndRemoveFirstValue());
         Assert.Equal(2, list.Count);
         Assert.Equal(2, list[0]);
     }
@@ -178,35 +178,35 @@ public class ExtensionsTests
     // ── IEnumerableExtensions ────────────────────────────────────────────
 
     [Fact]
-    public void EnumerableToString_NullSource_ReturnsEmpty()
+    public void EnumerableToJoinedString_NullSource_ReturnsEmpty()
     {
         IEnumerable<int>? values = null;
 
-        Assert.Equal(string.Empty, EnumerableExtensions.ToString(values!, ", "));
+        Assert.Equal(string.Empty, EnumerableExtensions.ToJoinedString(values!, ", "));
     }
 
     [Fact]
-    public void EnumerableToString_DefaultsToCommaDelimiter()
+    public void EnumerableToJoinedString_DefaultsToCommaDelimiter()
     {
         int[] values = [1, 2, 3];
 
-        Assert.Equal("1, 2, 3", EnumerableExtensions.ToString<int>(values, ", "));
+        Assert.Equal("1, 2, 3", EnumerableExtensions.ToJoinedString<int>(values, ", "));
     }
 
     [Fact]
-    public void EnumerableToString_CustomDelimiter_Joins()
+    public void EnumerableToJoinedString_CustomDelimiter_Joins()
     {
         string[] values = ["a", "b", "c"];
 
-        Assert.Equal("a|b|c", EnumerableExtensions.ToString<string>(values, "|"));
+        Assert.Equal("a|b|c", EnumerableExtensions.ToJoinedString<string>(values, "|"));
     }
 
     [Fact]
-    public void EnumerableToString_SingleItem_NoTrailingDelimiter()
+    public void EnumerableToJoinedString_SingleItem_NoTrailingDelimiter()
     {
         int[] values = [42];
 
-        Assert.Equal("42", EnumerableExtensions.ToString<int>(values, ", "));
+        Assert.Equal("42", EnumerableExtensions.ToJoinedString<int>(values, ", "));
     }
 
     // ── BooleanExtensions ────────────────────────────────────────────────
@@ -538,11 +538,11 @@ public class ExtensionsTests
     }
 
     [Fact]
-    public void ToUInt64Unsafe_ConvertsCorrectly()
+    public void TryGetUInt64Unsafe_ConvertsCorrectly()
     {
         SampleFlags value = SampleFlags.First | SampleFlags.Third;
 
-        bool isConverted = value.ToUInt64Unsafe(out ulong result);
+        bool isConverted = value.TryGetUInt64Unsafe(out ulong result);
 
         Assert.True(isConverted);
         Assert.Equal(5UL, result);
@@ -575,7 +575,7 @@ public class ExtensionsTests
     [Fact]
     public void StringStableHashUI32_ReturnsSameForEqualStrings()
     {
-        Assert.Equal("hello".GetStableHashUi32(), "hello".GetStableHashUi32());
+        Assert.Equal("hello".GetStableHashUInt32(), "hello".GetStableHashUInt32());
     }
 
     [Fact]
@@ -585,9 +585,9 @@ public class ExtensionsTests
     }
 
     [Fact]
-    public void StringToBytesNonAllocated_ReturnsEncodedBytes()
+    public void StringToPooledBytes_ReturnsEncodedBytes()
     {
-        byte[] bytes = "abc".ToBytesNonAllocated(out int bytesWritten);
+        byte[] bytes = "abc".ToPooledBytes(out int bytesWritten);
 
         Assert.Equal(3, bytesWritten);
         Assert.Equal((byte)'a', bytes[0]);

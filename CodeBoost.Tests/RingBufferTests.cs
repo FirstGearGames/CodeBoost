@@ -15,7 +15,7 @@ public class RingBufferTests
     {
         RingBuffer<int> ringBuffer = new(capacity);
 
-        Assert.True(ringBuffer.Initialized);
+        Assert.True(ringBuffer.IsInitialized);
         Assert.Equal(capacity, ringBuffer.Capacity);
         Assert.Equal(0, ringBuffer.Count);
         Assert.Equal(0, ringBuffer.WriteIndex);
@@ -33,7 +33,7 @@ public class RingBufferTests
     {
         RingBuffer<int> ringBuffer = new();
 
-        Assert.True(ringBuffer.Initialized);
+        Assert.True(ringBuffer.IsInitialized);
         Assert.Equal(RingBuffer<int>.DefaultCapacity, ringBuffer.Capacity);
         Assert.Equal(0, ringBuffer.Count);
         Assert.Equal(0, ringBuffer.WriteIndex);
@@ -64,7 +64,7 @@ public class RingBufferTests
     {
         RingBuffer<int> ringBuffer = new(capacity);
 
-        Assert.False(ringBuffer.Initialized);
+        Assert.False(ringBuffer.IsInitialized);
     }
 
     // ─────────────────────────────────────────────────────────────────────

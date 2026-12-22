@@ -7,7 +7,10 @@ using UnityEngine;
 
 namespace CodeBoost.Unity.Types.Canvases
 {
-    public class OptionMenuButton : MonoBehaviour
+    /// <summary>
+    /// A button in a FloatingOptions menu, showing the text of its ButtonData.
+    /// </summary>
+    public class OptionButton : MonoBehaviour
     {
         /// <summary>
         /// The ButtonData for this button.

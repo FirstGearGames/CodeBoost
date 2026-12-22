@@ -47,5 +47,11 @@ public struct ByteRange
     /// Returns true if the value is within the range of Minimum and Maximum.
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public bool InRange(byte value) => value >= Minimum && value <= Maximum;
+    public bool Contains(byte value) => value >= Minimum && value <= Maximum;
+
+    /// <summary>
+    /// The former name of <see cref="Contains"/>.
+    /// </summary>
+    [Obsolete("InRange was renamed to Contains; use Contains instead.")]
+    public bool InRange(byte value) => Contains(value);
 }

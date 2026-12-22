@@ -1,3 +1,5 @@
+using System;
+
 namespace CodeBoost.Logging;
 
 /// <summary>
@@ -12,13 +14,22 @@ public interface ILogger
     public LoggerSetting GetLoggerSetting();
 
     /// <summary>
-    /// Returns whether the logger disables the unconditional inclusion of a stacktrace in development environments.
+    /// Returns whether a development environment adds a stack trace to every message this logger writes.
     /// </summary>
     /// <remarks>
-    /// Even when unconditional inclusion is disabled, the stacktrace will still be included for higher-level log calls.
+    /// When this is false, the stack trace is still added for higher-level log calls.
     /// </remarks>
-    /// <returns>True when unconditional development stacktraces should be suppressed.</returns>
-    public bool DisableUnconditionalDevelopmentStacktrace();
+    /// <returns>True when every message written in a development environment carries a stack trace.</returns>
+    public bool IsUnconditionalDevelopmentStackTraceEnabled();
+
+    #if NETSTANDARD2_1_OR_GREATER
+    /// <summary>
+    /// The former name of <see cref="IsUnconditionalDevelopmentStackTraceEnabled"/>, which answers the opposite way: this returns true when the stack trace is left off.
+    /// </summary>
+    /// <returns>True when unconditional development stack traces are suppressed.</returns>
+    [Obsolete("DisableUnconditionalDevelopmentStacktrace was renamed to IsUnconditionalDevelopmentStackTraceEnabled, which returns the opposite value; implement IsUnconditionalDevelopmentStackTraceEnabled instead.")]
+    public bool DisableUnconditionalDevelopmentStacktrace() => !IsUnconditionalDevelopmentStackTraceEnabled();
+    #endif
 
     /// <summary>
     /// Logs the supplied message at the information level.

@@ -7,32 +7,32 @@ namespace CodeBoost.Tests;
 
 public class VectorIntTests
 {
-    // ── Vector2Int ───────────────────────────────────────────────────────
+    // ── Vector2Int32 ───────────────────────────────────────────────────────
 
     [Fact]
-    public void Vector2Int_Default_IsZero()
+    public void Vector2Int32_Default_IsZero()
     {
-        Vector2Int vector2Int = new();
+        Vector2Int32 vector2Int32 = new();
 
-        Assert.Equal(0, vector2Int.X);
-        Assert.Equal(0, vector2Int.Y);
+        Assert.Equal(0, vector2Int32.X);
+        Assert.Equal(0, vector2Int32.Y);
     }
 
     [Fact]
-    public void Vector2Int_ExplicitComponents_StoresValues()
+    public void Vector2Int32_ExplicitComponents_StoresValues()
     {
-        Vector2Int vector2Int = new(7, -3);
+        Vector2Int32 vector2Int32 = new(7, -3);
 
-        Assert.Equal(7, vector2Int.X);
-        Assert.Equal(-3, vector2Int.Y);
+        Assert.Equal(7, vector2Int32.X);
+        Assert.Equal(-3, vector2Int32.Y);
     }
 
     [Fact]
-    public void Vector2Int_CopyConstructor_CopiesComponents()
+    public void Vector2Int32_CopyConstructor_CopiesComponents()
     {
-        Vector2Int source = new(2, 4);
+        Vector2Int32 source = new(2, 4);
 
-        Vector2Int copy = new(source);
+        Vector2Int32 copy = new(source);
 
         Assert.Equal(source.X, copy.X);
         Assert.Equal(source.Y, copy.Y);
@@ -41,12 +41,12 @@ public class VectorIntTests
     [Theory]
     [InlineData(1.4f, 2.6f, 1, 3)]
     [InlineData(-1.6f, 5.4f, -2, 5)]
-    public void Vector2Int_Vector2Constructor_RoundsComponents(float x, float y, int expectedX, int expectedY)
+    public void Vector2Int32_Vector2Constructor_RoundsComponents(float x, float y, int expectedX, int expectedY)
     {
-        Vector2Int vector2Int = new(new Vector2(x, y), MidpointRounding.AwayFromZero);
+        Vector2Int32 vector2Int32 = new(new Vector2(x, y), MidpointRounding.AwayFromZero);
 
-        Assert.Equal(expectedX, vector2Int.X);
-        Assert.Equal(expectedY, vector2Int.Y);
+        Assert.Equal(expectedX, vector2Int32.X);
+        Assert.Equal(expectedY, vector2Int32.Y);
     }
 
     // ── Vector3Int32 ─────────────────────────────────────────────────────
@@ -93,36 +93,36 @@ public class VectorIntTests
         Assert.Equal(3, vector3Int32.Z);
     }
 
-    // ── Vector4Int ───────────────────────────────────────────────────────
+    // ── Vector4Int32 ───────────────────────────────────────────────────────
 
     [Fact]
-    public void Vector4Int_Default_IsZero()
+    public void Vector4Int32_Default_IsZero()
     {
-        Vector4Int vector4Int = new();
+        Vector4Int32 vector4Int32 = new();
 
-        Assert.Equal(0, vector4Int.X);
-        Assert.Equal(0, vector4Int.Y);
-        Assert.Equal(0, vector4Int.Z);
-        Assert.Equal(0, vector4Int.W);
+        Assert.Equal(0, vector4Int32.X);
+        Assert.Equal(0, vector4Int32.Y);
+        Assert.Equal(0, vector4Int32.Z);
+        Assert.Equal(0, vector4Int32.W);
     }
 
     [Fact]
-    public void Vector4Int_ExplicitComponents_StoresValues()
+    public void Vector4Int32_ExplicitComponents_StoresValues()
     {
-        Vector4Int vector4Int = new(1, 2, 3, 4);
+        Vector4Int32 vector4Int32 = new(1, 2, 3, 4);
 
-        Assert.Equal(1, vector4Int.X);
-        Assert.Equal(2, vector4Int.Y);
-        Assert.Equal(3, vector4Int.Z);
-        Assert.Equal(4, vector4Int.W);
+        Assert.Equal(1, vector4Int32.X);
+        Assert.Equal(2, vector4Int32.Y);
+        Assert.Equal(3, vector4Int32.Z);
+        Assert.Equal(4, vector4Int32.W);
     }
 
     [Fact]
-    public void Vector4Int_CopyConstructor_CopiesComponents()
+    public void Vector4Int32_CopyConstructor_CopiesComponents()
     {
-        Vector4Int source = new(1, 2, 3, 4);
+        Vector4Int32 source = new(1, 2, 3, 4);
 
-        Vector4Int copy = new(source);
+        Vector4Int32 copy = new(source);
 
         Assert.Equal(source.X, copy.X);
         Assert.Equal(source.Y, copy.Y);
@@ -131,13 +131,13 @@ public class VectorIntTests
     }
 
     [Fact]
-    public void Vector4Int_Vector4Constructor_RoundsComponents()
+    public void Vector4Int32_Vector4Constructor_RoundsComponents()
     {
-        Vector4Int vector4Int = new(new Vector4(1.6f, -1.4f, 2.5f, -3.5f), MidpointRounding.AwayFromZero);
+        Vector4Int32 vector4Int32 = new(new Vector4(1.6f, -1.4f, 2.5f, -3.5f), MidpointRounding.AwayFromZero);
 
-        Assert.Equal(2, vector4Int.X);
-        Assert.Equal(-1, vector4Int.Y);
-        Assert.Equal(3, vector4Int.Z);
-        Assert.Equal(-4, vector4Int.W);
+        Assert.Equal(2, vector4Int32.X);
+        Assert.Equal(-1, vector4Int32.Y);
+        Assert.Equal(3, vector4Int32.Z);
+        Assert.Equal(-4, vector4Int32.W);
     }
 }

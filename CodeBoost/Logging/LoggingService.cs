@@ -17,13 +17,13 @@ public static class LoggingService
     /// <summary>
     /// Invoked when the active logger is set.
     /// </summary>
-    public static event LoggerSetEventHandler? LoggerSet;
+    public static event LoggerSetHandler? LoggerSet;
 
     /// <summary>
     /// Represents the method that handles the <see cref="LoggerSet"/> event.
     /// </summary>
     /// <param name="logger">The logger that was registered.</param>
-    public delegate void LoggerSetEventHandler(ILogger logger);
+    public delegate void LoggerSetHandler(ILogger logger);
 
     /// <summary>
     /// The active <see cref="ILogger"/> instance.
@@ -64,16 +64,23 @@ public static class LoggingService
     }
 
     /// <summary>
-    /// Returns whether the active logger disables the unconditional inclusion of a stacktrace in development environments.
+    /// Returns whether the active logger adds a stack trace to every message it writes in a development environment.
     /// </summary>
-    /// <returns>True when unconditional development stacktraces are suppressed.</returns>
-    public static bool DisableUnconditionalDevelopmentStacktrace()
+    /// <returns>True when every message written in a development environment carries a stack trace.</returns>
+    public static bool IsUnconditionalDevelopmentStackTraceEnabled()
     {
         if (Logger is not null)
-            return Logger.DisableUnconditionalDevelopmentStacktrace();
+            return Logger.IsUnconditionalDevelopmentStackTraceEnabled();
 
         throw new(LoggerIsNullMessage);
     }
+
+    /// <summary>
+    /// The former name of <see cref="IsUnconditionalDevelopmentStackTraceEnabled"/>, which answers the opposite way: this returns true when the stack trace is left off.
+    /// </summary>
+    /// <returns>True when unconditional development stack traces are suppressed.</returns>
+    [Obsolete("DisableUnconditionalDevelopmentStacktrace was renamed to IsUnconditionalDevelopmentStackTraceEnabled, which returns the opposite value; use IsUnconditionalDevelopmentStackTraceEnabled instead.")]
+    public static bool DisableUnconditionalDevelopmentStacktrace() => !IsUnconditionalDevelopmentStackTraceEnabled();
 
     /// <summary>
     /// Returns whether the active logger and current logging level allow information messages to be emitted. Inspect this before formatting an interpolated message to skip the cost when logging is disabled.

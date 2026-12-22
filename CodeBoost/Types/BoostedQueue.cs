@@ -142,7 +142,7 @@ public class BoostedQueue<T0>
     /// <summary>
     /// Returns an entry at index or default if index is invalid.
     /// </summary>
-    public T0 GetIndexOrDefault(int simulatedIndex)
+    public T0 GetEntryOrDefault(int simulatedIndex)
     {
         int offset = GetRealIndex(simulatedIndex, log: false);
         if (offset == -1)
@@ -150,6 +150,12 @@ public class BoostedQueue<T0>
 
         return _items[offset];
     }
+
+    /// <summary>
+    /// The former name of <see cref="GetEntryOrDefault"/>.
+    /// </summary>
+    [Obsolete("GetIndexOrDefault was renamed to GetEntryOrDefault; use GetEntryOrDefault instead.")]
+    public T0 GetIndexOrDefault(int simulatedIndex) => GetEntryOrDefault(simulatedIndex);
 
     /// <summary>
     /// Clears the queue.

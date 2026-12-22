@@ -1,3 +1,5 @@
+using System;
+
 namespace CodeBoost.Environment;
 
 public static class ApplicationStateService
@@ -92,16 +94,23 @@ public static class ApplicationStateService
     }
 
     /// <summary>
-    /// Returns whether the application is a build with development or debugging enabled.
+    /// Returns whether the application runs with development or debugging enabled, which includes the editor.
     /// </summary>
-    /// <returns>True if the application is a development or debug build; otherwise false.</returns>
-    public static bool IsDevelopmentBuild()
+    /// <returns>True in the editor and in a development or debug build; otherwise false.</returns>
+    public static bool IsDevelopment()
     {
         if (ApplicationState is not null)
             return ApplicationState.IsDevelopment();
 
         throw new(ApplicationStateIsNullMessage);
     }
+
+    /// <summary>
+    /// The former name of <see cref="IsDevelopment"/>.
+    /// </summary>
+    /// <returns>True in the editor and in a development or debug build; otherwise false.</returns>
+    [Obsolete("IsDevelopmentBuild was renamed to IsDevelopment; use IsDevelopment instead.")]
+    public static bool IsDevelopmentBuild() => IsDevelopment();
 
     /// <summary>
     /// Returns whether the application is a GUI build, such as a client build.
