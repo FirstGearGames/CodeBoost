@@ -6,11 +6,19 @@ namespace CodeBoost.Extensions;
 public static class Int32Extensions
 {
     /// <summary>
-    /// Converts an Int32 to a UInt32 using ZigZag encoding.
+    /// ZigZag-encodes an Int32 into a UInt32, so a value near zero of either sign becomes a small unsigned value.
     /// </summary>
-    /// <param name="value">Value to convert.</param>
+    /// <param name="value">Value to encode.</param>
+    /// <returns>The encoded value: 0 for 0, 1 for -1, 2 for 1, 3 for -2 and so on.</returns>
+    /// <remarks>This is an encoding, not a conversion; <see cref="UInt32Extensions.FromZigZag"/> reverses it.</remarks>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static uint ToUInt32(this int value) => (uint)((value << 1) ^ (value >> 31));
+    public static uint ToZigZag(this int value) => (uint)((value << 1) ^ (value >> 31));
+
+    /// <summary>
+    /// The former name of <see cref="ToZigZag"/>.
+    /// </summary>
+    [Obsolete("ToUInt32 was renamed to ToZigZag; use ToZigZag instead.")]
+    public static uint ToUInt32(this int value) => value.ToZigZag();
 
     /// <summary>
     /// Clamps the supplied value into the inclusive range from <paramref name="minimum"/> to <paramref name="maximum"/>.

@@ -21,11 +21,19 @@ public static class UInt64Extensions
     public static uint ToPackedByteCount(this ulong bitCount) => (uint)((bitCount + 7) / 8);
 
     /// <summary>
-    /// Converts a UInt64 to an Int64 using ZigZag encoding.
+    /// Decodes a ZigZag-encoded UInt64 back into the Int64 it was encoded from.
     /// </summary>
-    /// <param name="value">Value to convert.</param>
+    /// <param name="value">Value to decode.</param>
+    /// <returns>The decoded value: 0 for 0, -1 for 1, 1 for 2, -2 for 3 and so on.</returns>
+    /// <remarks>This is a decoding, not a conversion; it reverses <see cref="Int64Extensions.ToZigZag"/>.</remarks>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static long ToInt64(this ulong value) => (long)((value >> 1) ^ (~(value & 1) + 1));
+    public static long FromZigZag(this ulong value) => (long)((value >> 1) ^ (~(value & 1) + 1));
+
+    /// <summary>
+    /// The former name of <see cref="FromZigZag"/>.
+    /// </summary>
+    [Obsolete("ToInt64 was renamed to FromZigZag; use FromZigZag instead.")]
+    public static long ToInt64(this ulong value) => value.FromZigZag();
 
     /// <summary>
     /// Divides the supplied value by the divisor using the requested rounding strategy.

@@ -161,9 +161,9 @@ public class MathematicsTests
     }
 
     [Fact]
-    public void SingleToUInt32Unsafe_ConvertsValue()
+    public void SingleToZigZagUnsafe_ConvertsValue()
     {
-        uint converted = MathCb.SingleToUInt32Unsafe(2.5d, 0.01f);
+        uint converted = MathCb.SingleToZigZagUnsafe(2.5d, 0.01f);
 
         Assert.True(converted > 0);
     }
@@ -185,11 +185,11 @@ public class MathematicsTests
     [InlineData(-0.5d, 1f, -1)]
     [InlineData(int.MaxValue, 1f, int.MaxValue)]
     [InlineData(int.MinValue, 1f, int.MinValue)]
-    public void SingleToUInt32Unsafe_InRange_ZigZagsTheScaledValue(double value, float accuracy, int expectedWholeValue)
+    public void SingleToZigZagUnsafe_InRange_ZigZagsTheScaledValue(double value, float accuracy, int expectedWholeValue)
     {
         // The documented encoding, so the expectation is stated independently of the implementation rather than by calling it.
         uint expected = (uint)((expectedWholeValue << 1) ^ (expectedWholeValue >> 31));
 
-        Assert.Equal(expected, MathCb.SingleToUInt32Unsafe(value, accuracy));
+        Assert.Equal(expected, MathCb.SingleToZigZagUnsafe(value, accuracy));
     }
 }

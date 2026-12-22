@@ -227,9 +227,9 @@ public class ExtensionsTests
     [InlineData(-1, 1u)]
     [InlineData(2, 4u)]
     [InlineData(-2, 3u)]
-    public void Int32ToUInt32_ZigZagEncoding(int value, uint expected)
+    public void Int32ToZigZag_ZigZagEncoding(int value, uint expected)
     {
-        Assert.Equal(expected, value.ToUInt32());
+        Assert.Equal(expected, value.ToZigZag());
     }
 
     [Theory]

@@ -10,11 +10,11 @@ namespace CodeBoost.Mathematics;
 public static partial class MathCb
 {
     /// <summary>
-    /// Converts a single to a UInt32 using ZigZag encoding, with round-to-nearest semantics.
+    /// Scales a single by 1 over <paramref name="accuracy"/>, rounds it to the nearest step and ZigZag-encodes the step count into a UInt32.
     /// </summary>
     /// <param name="value">Value to convert.</param>
     /// <param name="accuracy">Accuracy to use for decimals. This value is typically less than <c>1f</c>.</param>
-    /// <returns>The converted UInt32 value.</returns>
+    /// <returns>The encoded value, which <see cref="UInt32Extensions.ZigZagToSingleUnsafe"/> reverses.</returns>
     /// <remarks>
     /// Unsafe in the range sense: <paramref name="value"/> scaled by <paramref name="accuracy"/> must land inside <see cref="int"/>,
     /// and keeping it there is the caller's business. One that does not is converted however the platform converts it, which is the
@@ -22,8 +22,14 @@ public static partial class MathCb
     /// on every conversion this performs.
     /// </remarks>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static uint SingleToUInt32Unsafe(double value, float accuracy)
+    public static uint SingleToZigZagUnsafe(double value, float accuracy)
     {
-        return ((int)Math.Round(value * (1d / accuracy), MidpointRounding.AwayFromZero)).ToUInt32();
+        return ((int)Math.Round(value * (1d / accuracy), MidpointRounding.AwayFromZero)).ToZigZag();
     }
+
+    /// <summary>
+    /// The former name of <see cref="SingleToZigZagUnsafe"/>.
+    /// </summary>
+    [Obsolete("SingleToUInt32Unsafe was renamed to SingleToZigZagUnsafe; use SingleToZigZagUnsafe instead.")]
+    public static uint SingleToUInt32Unsafe(double value, float accuracy) => SingleToZigZagUnsafe(value, accuracy);
 }

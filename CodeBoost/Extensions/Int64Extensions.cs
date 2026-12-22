@@ -6,11 +6,19 @@ namespace CodeBoost.Extensions;
 public static class Int64Extensions
 {
     /// <summary>
-    /// Converts an Int64 to a UInt64 using ZigZag encoding.
+    /// ZigZag-encodes an Int64 into a UInt64, so a value near zero of either sign becomes a small unsigned value.
     /// </summary>
-    /// <param name="value">Value to convert.</param>
+    /// <param name="value">Value to encode.</param>
+    /// <returns>The encoded value: 0 for 0, 1 for -1, 2 for 1, 3 for -2 and so on.</returns>
+    /// <remarks>This is an encoding, not a conversion; <see cref="UInt64Extensions.FromZigZag"/> reverses it.</remarks>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static ulong ToUInt64(this long value) => (ulong)((value << 1) ^ (value >> 63));
+    public static ulong ToZigZag(this long value) => (ulong)((value << 1) ^ (value >> 63));
+
+    /// <summary>
+    /// The former name of <see cref="ToZigZag"/>.
+    /// </summary>
+    [Obsolete("ToUInt64 was renamed to ToZigZag; use ToZigZag instead.")]
+    public static ulong ToUInt64(this long value) => value.ToZigZag();
 
     /// <summary>
     /// Clamps the supplied value into the inclusive range from <paramref name="minimum"/> to <paramref name="maximum"/>.
