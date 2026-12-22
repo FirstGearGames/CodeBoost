@@ -22,7 +22,7 @@ namespace CodeBoost.Unity.Types.Editors
                 if (sceneObject is null && !string.IsNullOrEmpty(property.stringValue))
                 {
                     // try to load it from the build settings for legacy compatibility
-                    sceneObject = GetBuildSettingsSceneObject(property.stringValue);
+                    sceneObject = GetBuildSettingsSceneAsset(property.stringValue);
                 }
 
                 if (sceneObject is null && !string.IsNullOrEmpty(property.stringValue))
@@ -40,7 +40,7 @@ namespace CodeBoost.Unity.Types.Editors
             }
         }
 
-        protected SceneAsset GetBuildSettingsSceneObject(string sceneName)
+        protected SceneAsset GetBuildSettingsSceneAsset(string sceneName)
         {
             foreach (EditorBuildSettingsScene buildScene in EditorBuildSettings.scenes)
             {
@@ -53,6 +53,12 @@ namespace CodeBoost.Unity.Types.Editors
 
             return null;
         }
+
+        /// <summary>
+        /// The former name of <see cref="GetBuildSettingsSceneAsset"/>.
+        /// </summary>
+        [System.Obsolete("GetBuildSettingsSceneObject was renamed to GetBuildSettingsSceneAsset; use GetBuildSettingsSceneAsset instead.")]
+        protected SceneAsset GetBuildSettingsSceneObject(string sceneName) => GetBuildSettingsSceneAsset(sceneName);
     }
 }
 #endif

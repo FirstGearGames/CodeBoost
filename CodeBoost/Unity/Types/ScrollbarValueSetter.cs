@@ -50,7 +50,7 @@ namespace CodeBoost.Unity.Types
         /// <summary>
         /// Checks to fix the scrollbar value. Should be called every frame.
         /// </summary>
-        public void LateUpdate()
+        public void Poll()
         {
             if (_valueSetFrame == -1)
                 return;
@@ -60,6 +60,12 @@ namespace CodeBoost.Unity.Types
             _valueSetFrame = -1;
             _scrollbar.value = _pendingValue;
         }
+
+        /// <summary>
+        /// The former name of <see cref="Poll"/>.
+        /// </summary>
+        [System.Obsolete("LateUpdate was renamed to Poll; use Poll instead.")]
+        public void LateUpdate() => Poll();
     }
 }
 

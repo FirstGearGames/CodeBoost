@@ -1,42 +1,17 @@
-using System;
-using System.Collections.Generic;
-using System.Reflection;
+﻿using System;
 
 namespace CodeBoost.Performance;
 
 /// <summary>
-/// Provides a cached result indicating whether the supplied type is a reference type or transitively contains reference-type fields.
+/// The former name of <see cref="ReferenceCheck{T0}"/>.
 /// </summary>
-/// <remarks>
-/// Acts as a polyfill for <c>RuntimeHelpers.IsReferenceOrContainsReferences</c> on runtimes that do not expose it.
-/// </remarks>
+[Obsolete("ContainsReferences was renamed to ReferenceCheck; use ReferenceCheck instead.")]
 public static class ContainsReferences<T0>
 {
     /// <summary>
-    /// True when <typeparamref name="T0"/> is a reference type or any field reachable from its layout is a reference type.
+    /// The former name of <see cref="ReferenceCheck{T0}.IsReferenceOrContainsReferences"/>.
     /// </summary>
+    [Obsolete("Value was renamed to ReferenceCheck.IsReferenceOrContainsReferences; use ReferenceCheck.IsReferenceOrContainsReferences instead.")]
     // ReSharper disable once StaticMemberInGenericType
-    public static readonly bool Value = Evaluate(typeof(T0), []);
-
-    private static bool Evaluate(Type type, HashSet<Type> visited)
-    {
-        if (!type.IsValueType)
-            return true;
-
-        if (type.IsPrimitive || type.IsEnum || type.IsPointer)
-            return false;
-
-        if (!visited.Add(type))
-            return false;
-
-        FieldInfo[] fields = type.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-
-        for (int i = 0; i < fields.Length; i++)
-        {
-            if (Evaluate(fields[i].FieldType, visited))
-                return true;
-        }
-
-        return false;
-    }
+    public static readonly bool Value = ReferenceCheck<T0>.IsReferenceOrContainsReferences;
 }

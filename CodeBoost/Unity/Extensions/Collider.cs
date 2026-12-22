@@ -8,7 +8,7 @@ namespace CodeBoost.Unity.Extensions
 {
     public static class ColliderExtensions
     {
-        public static void GetBoxOverlapParams(this BoxCollider boxCollider, out Vector3 center, out Vector3 halfExtents)
+        public static void GetBoxOverlapShape(this BoxCollider boxCollider, out Vector3 center, out Vector3 halfExtents)
         {
             Transform cachedTransform = boxCollider.transform;
 
@@ -27,7 +27,13 @@ namespace CodeBoost.Unity.Extensions
             halfExtents = new(x, y, z);
         }
 
-        public static void GetCapsuleCastParams(this CapsuleCollider capsuleCollider, out Vector3 point1, out Vector3 point2, out float radius)
+        /// <summary>
+        /// The former name of <see cref="GetBoxOverlapShape"/>.
+        /// </summary>
+        [System.Obsolete("GetBoxOverlapParams was renamed to GetBoxOverlapShape; use GetBoxOverlapShape instead.")]
+        public static void GetBoxOverlapParams(this BoxCollider boxCollider, out Vector3 center, out Vector3 halfExtents) => boxCollider.GetBoxOverlapShape(out center, out halfExtents);
+
+        public static void GetCapsuleCastShape(this CapsuleCollider capsuleCollider, out Vector3 point1, out Vector3 point2, out float radius)
         {
             Transform cachedTransform = capsuleCollider.transform;
 
@@ -100,7 +106,13 @@ namespace CodeBoost.Unity.Extensions
             point2 = new(x2, y2, z2);
         }
 
-        public static void GetSphereOverlapParams(this SphereCollider sphereCollider, out Vector3 center, out float radius)
+        /// <summary>
+        /// The former name of <see cref="GetCapsuleCastShape"/>.
+        /// </summary>
+        [System.Obsolete("GetCapsuleCastParams was renamed to GetCapsuleCastShape; use GetCapsuleCastShape instead.")]
+        public static void GetCapsuleCastParams(this CapsuleCollider capsuleCollider, out Vector3 point1, out Vector3 point2, out float radius) => capsuleCollider.GetCapsuleCastShape(out point1, out point2, out radius);
+
+        public static void GetSphereOverlapShape(this SphereCollider sphereCollider, out Vector3 center, out float radius)
         {
             Transform cachedTransform = sphereCollider.transform;
 
@@ -118,11 +130,17 @@ namespace CodeBoost.Unity.Extensions
 
             radius = sphereCollider.radius * System.Math.Max(System.Math.Max(x, y), z);
         }
+
+        /// <summary>
+        /// The former name of <see cref="GetSphereOverlapShape"/>.
+        /// </summary>
+        [System.Obsolete("GetSphereOverlapParams was renamed to GetSphereOverlapShape; use GetSphereOverlapShape instead.")]
+        public static void GetSphereOverlapParams(this SphereCollider sphereCollider, out Vector3 center, out float radius) => sphereCollider.GetSphereOverlapShape(out center, out radius);
     }
 
     public static class Collider2DExtensions
     {
-        public static void GetBox2DOverlapParams(this BoxCollider2D boxCollider, out Vector3 center, out Vector3 halfExtents)
+        public static void GetBox2DOverlapShape(this BoxCollider2D boxCollider, out Vector3 center, out Vector3 halfExtents)
         {
             Transform cachedTransform = boxCollider.transform;
 
@@ -141,7 +159,13 @@ namespace CodeBoost.Unity.Extensions
             halfExtents = new(x, y, z);
         }
 
-        public static void GetCircleOverlapParams(this CircleCollider2D circleCollider, out Vector3 center, out float radius)
+        /// <summary>
+        /// The former name of <see cref="GetBox2DOverlapShape"/>.
+        /// </summary>
+        [System.Obsolete("GetBox2DOverlapParams was renamed to GetBox2DOverlapShape; use GetBox2DOverlapShape instead.")]
+        public static void GetBox2DOverlapParams(this BoxCollider2D boxCollider, out Vector3 center, out Vector3 halfExtents) => boxCollider.GetBox2DOverlapShape(out center, out halfExtents);
+
+        public static void GetCircleOverlapShape(this CircleCollider2D circleCollider, out Vector3 center, out float radius)
         {
             Transform cachedTransform = circleCollider.transform;
             Vector3 offset = new(circleCollider.offset.x, circleCollider.offset.y, circleCollider.transform.position.z);
@@ -159,6 +183,12 @@ namespace CodeBoost.Unity.Extensions
 
             radius = circleCollider.radius * System.Math.Max(System.Math.Max(x, y), z);
         }
+
+        /// <summary>
+        /// The former name of <see cref="GetCircleOverlapShape"/>.
+        /// </summary>
+        [System.Obsolete("GetCircleOverlapParams was renamed to GetCircleOverlapShape; use GetCircleOverlapShape instead.")]
+        public static void GetCircleOverlapParams(this CircleCollider2D circleCollider, out Vector3 center, out float radius) => circleCollider.GetCircleOverlapShape(out center, out radius);
     }
 }
 

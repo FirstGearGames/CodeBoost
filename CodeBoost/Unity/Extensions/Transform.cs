@@ -13,20 +13,32 @@ namespace CodeBoost.Unity.Extensions
         /// <summary>
         /// Returns the sizeDelta halved.
         /// </summary>
-        /// <param name = "considerScale"> True to multiple values by UnityRectTransform scale. </param>
-        public static Vector2 HalfSizeDelta(this RectTransform rectTransform, bool isScaled = false)
+        /// <param name="isScaled">True to multiply the size by the RectTransform scale.</param>
+        public static Vector2 GetHalfSizeDelta(this RectTransform rectTransform, bool isScaled = false)
         {
-            Vector2 sizeDelta = isScaled ? rectTransform.SizeDeltaScaled() : rectTransform.sizeDelta;
+            Vector2 sizeDelta = isScaled ? rectTransform.GetScaledSizeDelta() : rectTransform.sizeDelta;
             return sizeDelta / 2f;
         }
 
         /// <summary>
+        /// The former name of <see cref="GetHalfSizeDelta"/>.
+        /// </summary>
+        [System.Obsolete("HalfSizeDelta was renamed to GetHalfSizeDelta; use GetHalfSizeDelta instead.")]
+        public static Vector2 HalfSizeDelta(this RectTransform rectTransform, bool isScaled = false) => rectTransform.GetHalfSizeDelta(isScaled);
+
+        /// <summary>
         /// Returns the sizeDelta multiplied by scale.
         /// </summary>
-        public static Vector2 SizeDeltaScaled(this RectTransform rectTransform)
+        public static Vector2 GetScaledSizeDelta(this RectTransform rectTransform)
         {
             return rectTransform.sizeDelta * rectTransform.localScale;
         }
+
+        /// <summary>
+        /// The former name of <see cref="GetScaledSizeDelta"/>.
+        /// </summary>
+        [System.Obsolete("SizeDeltaScaled was renamed to GetScaledSizeDelta; use GetScaledSizeDelta instead.")]
+        public static Vector2 SizeDeltaScaled(this RectTransform rectTransform) => rectTransform.GetScaledSizeDelta();
 
         /// <summary>
         /// Returns a position for the UnityRectTransform, ensuring it is fully on the screen.

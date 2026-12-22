@@ -100,7 +100,7 @@ public sealed class PacketReassembler : IPoolResettable
     /// <param name="segmentCount">How many segments the payload has.</param>
     /// <param name="segmentData">This segment's bytes, copied before the call returns.</param>
     /// <param name="isReliable">Whether the segment arrived on a reliable channel.</param>
-    /// <param name="nowTicks">The current time, in the unit the caller passes to <see cref="RemoveExpiredSegments"/>.</param>
+    /// <param name="nowTicks">The current time, in the unit the caller passes to <see cref="RemoveExpiredAssemblies"/>.</param>
     /// <param name="assembledSegments">The whole payload when the method returns true, rented from <see cref="TrackedArrayPool{T0}"/>; the caller returns its array.</param>
     /// <param name="isProtocolViolation">True when the segment is inconsistent with what the sender declared, which no honest sender produces.</param>
     /// <param name="isDuplicateSegment">True when this segment was already held, so the sender is resending it.</param>
@@ -196,7 +196,7 @@ public sealed class PacketReassembler : IPoolResettable
     /// </summary>
     /// <param name="nowTicks">The current time, in the unit passed to <see cref="TryReassemble"/>.</param>
     /// <param name="timeoutTicks">How long a payload may wait for its segments.</param>
-    public void RemoveExpiredSegments(long nowTicks, long timeoutTicks)
+    public void RemoveExpiredAssemblies(long nowTicks, long timeoutTicks)
     {
         // Usually called with nothing in progress, so that case skips the lock and the pooled list entirely.
         if (_currentSegments.Count == 0)
@@ -223,6 +223,12 @@ public sealed class PacketReassembler : IPoolResettable
             }
         }
     }
+
+    /// <summary>
+    /// The former name of <see cref="RemoveExpiredAssemblies"/>.
+    /// </summary>
+    [Obsolete("RemoveExpiredSegments was renamed to RemoveExpiredAssemblies; use RemoveExpiredAssemblies instead.")]
+    public void RemoveExpiredSegments(long nowTicks, long timeoutTicks) => RemoveExpiredAssemblies(nowTicks, timeoutTicks);
 
     /// <summary>
     /// Makes room for a new payload by evicting the oldest incomplete unreliable one. Must be called under <see cref="_lock"/>.

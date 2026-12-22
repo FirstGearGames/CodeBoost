@@ -147,12 +147,12 @@ public class PacketReassemblerTests
             reassembler.TryReassemble(1, 0, 2, new(segment), isReliable: false, nowTicks: 100, out _, out _, out _);
             reassembler.TryReassemble(2, 0, 2, new(segment), isReliable: false, nowTicks: 150, out _, out _, out _);
 
-            reassembler.RemoveExpiredSegments(nowTicks: 200, timeoutTicks: 75);
+            reassembler.RemoveExpiredAssemblies(nowTicks: 200, timeoutTicks: 75);
 
             Assert.False(reassembler.TryWriteReceivedBitmap(1, bitmap, out _), "an expired payload was kept");
             Assert.True(reassembler.TryWriteReceivedBitmap(2, bitmap, out _), "a payload within the timeout was discarded");
 
-            reassembler.RemoveExpiredSegments(nowTicks: 1000, timeoutTicks: 75);
+            reassembler.RemoveExpiredAssemblies(nowTicks: 1000, timeoutTicks: 75);
             Assert.False(reassembler.HasAssemblies);
         }
         finally

@@ -216,7 +216,7 @@ public class ExtensionsTests
     [InlineData(false, 0)]
     public void BooleanToInt_ReturnsExpected(bool value, int expected)
     {
-        Assert.Equal(expected, value.ToInt());
+        Assert.Equal(expected, value.ToInt32());
     }
 
     // ── Int32Extensions ──────────────────────────────────────────────────

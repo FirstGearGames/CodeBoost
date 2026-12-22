@@ -166,7 +166,7 @@ namespace CodeBoost.Unity.Types
         /// them. Makes the pool if there is none, so it applies from the first rent.
         /// </summary>
         /// <param name="expirationSeconds">The duration, in seconds.</param>
-        public static void SetExpirationDuration(float expirationSeconds) => GetOrCreateInstance()._expirationDuration = expirationSeconds;
+        public static void SetExpirationSeconds(float expirationSeconds) => GetOrCreateInstance()._expirationDuration = expirationSeconds;
 
         /// <summary>
         /// Rents an instance under a parent.

@@ -17,28 +17,46 @@ namespace CodeBoost.Unity.Extensions
         public static Mouse Mouse => Mouse.current;
 
         /// <summary>
-        /// Returns whether a button is held on any map.
+        /// Returns whether a key is held on the current keyboard.
         /// </summary>
-        public static bool GetButtonHeld(Key key)
+        public static bool GetKeyHeld(Key key)
         {
             return (Keyboard is not null) ? Keyboard[key].isPressed : false;
         }
 
         /// <summary>
-        /// Returns whether a button is pressed on any map.
+        /// The former name of <see cref="GetKeyHeld"/>.
         /// </summary>
-        public static bool GetButtonPressed(Key key)
+        [System.Obsolete("GetButtonHeld was renamed to GetKeyHeld; use GetKeyHeld instead.")]
+        public static bool GetButtonHeld(Key key) => GetKeyHeld(key);
+
+        /// <summary>
+        /// Returns whether a key is pressed on the current keyboard.
+        /// </summary>
+        public static bool GetKeyPressed(Key key)
         {
             return (Keyboard is not null) ? Keyboard[key].wasPressedThisFrame : false;
         }
 
         /// <summary>
-        /// Returns whether a button is released on any map.
+        /// The former name of <see cref="GetKeyPressed"/>.
         /// </summary>
-        public static bool GetButtonReleased(Key key)
+        [System.Obsolete("GetButtonPressed was renamed to GetKeyPressed; use GetKeyPressed instead.")]
+        public static bool GetButtonPressed(Key key) => GetKeyPressed(key);
+
+        /// <summary>
+        /// Returns whether a key is released on the current keyboard.
+        /// </summary>
+        public static bool GetKeyReleased(Key key)
         {
             return (Keyboard is not null) ? Keyboard[key].wasReleasedThisFrame : false;
         }
+
+        /// <summary>
+        /// The former name of <see cref="GetKeyReleased"/>.
+        /// </summary>
+        [System.Obsolete("GetButtonReleased was renamed to GetKeyReleased; use GetKeyReleased instead.")]
+        public static bool GetButtonReleased(Key key) => GetKeyReleased(key);
     }
 
     public static class MouseExtensions

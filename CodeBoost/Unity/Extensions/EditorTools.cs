@@ -16,20 +16,20 @@ namespace CodeBoost.Unity.Extensions
         DisabledWhilePlaying = 2
     }
 
-    public static class EditorGuiLayoutTools
+    public static class EditorGUILayoutTools
     {
         /// <summary>
-        /// Adds a help box field.
+        /// Draws a help box.
         /// </summary>
-        public static void AddHelpBox(string text, MessageType messageType = MessageType.Info)
+        public static void DrawHelpBox(string text, MessageType messageType = MessageType.Info)
         {
             EditorGUILayout.HelpBox(text, messageType);
         }
 
         /// <summary>
-        /// Adds a property field.
+        /// Draws a property field.
         /// </summary>
-        public static void AddPropertyField(SerializedProperty serializedProperty, string fieldName, string tooltip = "")
+        public static void DrawPropertyField(SerializedProperty serializedProperty, string fieldName, string tooltip = "")
         {
             if (tooltip == "")
                 tooltip = serializedProperty.tooltip;
@@ -38,17 +38,17 @@ namespace CodeBoost.Unity.Extensions
         }
 
         /// <summary>
-        /// Adds a property field.
+        /// Draws a property field.
         /// </summary>
-        public static void AddPropertyField(SerializedProperty serializedProperty, GUIContent guiContent)
+        public static void DrawPropertyField(SerializedProperty serializedProperty, GUIContent guiContent)
         {
             EditorGUILayout.PropertyField(serializedProperty, guiContent);
         }
 
         /// <summary>
-        /// Adds a property field.
+        /// Draws a property field.
         /// </summary>
-        public static void AddPropertyField(SerializedProperty serializedProperty, GUIContent guiContent = null, EditorLayoutEnableType enableType = EditorLayoutEnableType.Enabled, params GUILayoutOption[] options)
+        public static void DrawPropertyField(SerializedProperty serializedProperty, GUIContent guiContent = null, EditorLayoutEnableType enableType = EditorLayoutEnableType.Enabled, params GUILayoutOption[] options)
         {
             bool disable = IsDisableLayoutType(enableType);
             if (disable)
@@ -61,9 +61,9 @@ namespace CodeBoost.Unity.Extensions
         }
 
         /// <summary>
-        /// Adds an object field.
+        /// Draws an object field.
         /// </summary>
-        public static void AddObjectField(string label, MonoScript ms, Type type, bool allowSceneObjects, EditorLayoutEnableType enableType = EditorLayoutEnableType.Enabled, params GUILayoutOption[] options)
+        public static void DrawObjectField(string label, MonoScript ms, Type type, bool allowSceneObjects, EditorLayoutEnableType enableType = EditorLayoutEnableType.Enabled, params GUILayoutOption[] options)
         {
             bool disable = IsDisableLayoutType(enableType);
             if (disable)
@@ -76,21 +76,13 @@ namespace CodeBoost.Unity.Extensions
         }
 
         /// <summary>
-        /// Disables the GUI if the application is playing.
+        /// Sets whether the GUI is enabled, only while the application is playing.
         /// </summary>
-        public static void DisableGUIIfPlaying()
+        /// <param name="isEnabled">True to enable the GUI; false to disable it.</param>
+        public static void SetGUIEnabledIfPlaying(bool isEnabled)
         {
             if (Application.isPlaying)
-                GUI.enabled = false;
-        }
-
-        /// <summary>
-        /// Enables the GUI if the application is playing.
-        /// </summary>
-        public static void EnableGUIIfPlaying()
-        {
-            if (Application.isPlaying)
-                GUI.enabled = true;
+                GUI.enabled = isEnabled;
         }
 
         /// <summary>
@@ -104,6 +96,55 @@ namespace CodeBoost.Unity.Extensions
         }
     }
 
+    /// <summary>
+    /// The former name of <see cref="EditorGUILayoutTools"/>.
+    /// </summary>
+    [Obsolete("EditorGuiLayoutTools was renamed to EditorGUILayoutTools; use EditorGUILayoutTools instead.")]
+    public static class EditorGuiLayoutTools
+    {
+        /// <summary>
+        /// The former name of <see cref="EditorGUILayoutTools.DrawHelpBox"/>.
+        /// </summary>
+        [Obsolete("AddHelpBox was renamed to EditorGUILayoutTools.DrawHelpBox; use EditorGUILayoutTools.DrawHelpBox instead.")]
+        public static void AddHelpBox(string text, MessageType messageType = MessageType.Info) => EditorGUILayoutTools.DrawHelpBox(text, messageType);
+
+        /// <summary>
+        /// The former name of <see cref="EditorGUILayoutTools.DrawPropertyField(SerializedProperty, string, string)"/>.
+        /// </summary>
+        [Obsolete("AddPropertyField was renamed to EditorGUILayoutTools.DrawPropertyField; use EditorGUILayoutTools.DrawPropertyField instead.")]
+        public static void AddPropertyField(SerializedProperty serializedProperty, string fieldName, string tooltip = "") => EditorGUILayoutTools.DrawPropertyField(serializedProperty, fieldName, tooltip);
+
+        /// <summary>
+        /// The former name of <see cref="EditorGUILayoutTools.DrawPropertyField(SerializedProperty, GUIContent)"/>.
+        /// </summary>
+        [Obsolete("AddPropertyField was renamed to EditorGUILayoutTools.DrawPropertyField; use EditorGUILayoutTools.DrawPropertyField instead.")]
+        public static void AddPropertyField(SerializedProperty serializedProperty, GUIContent guiContent) => EditorGUILayoutTools.DrawPropertyField(serializedProperty, guiContent);
+
+        /// <summary>
+        /// The former name of <see cref="EditorGUILayoutTools.DrawPropertyField(SerializedProperty, GUIContent, EditorLayoutEnableType, GUILayoutOption[])"/>.
+        /// </summary>
+        [Obsolete("AddPropertyField was renamed to EditorGUILayoutTools.DrawPropertyField; use EditorGUILayoutTools.DrawPropertyField instead.")]
+        public static void AddPropertyField(SerializedProperty serializedProperty, GUIContent guiContent = null, EditorLayoutEnableType enableType = EditorLayoutEnableType.Enabled, params GUILayoutOption[] options) => EditorGUILayoutTools.DrawPropertyField(serializedProperty, guiContent, enableType, options);
+
+        /// <summary>
+        /// The former name of <see cref="EditorGUILayoutTools.DrawObjectField"/>.
+        /// </summary>
+        [Obsolete("AddObjectField was renamed to EditorGUILayoutTools.DrawObjectField; use EditorGUILayoutTools.DrawObjectField instead.")]
+        public static void AddObjectField(string label, MonoScript ms, Type type, bool allowSceneObjects, EditorLayoutEnableType enableType = EditorLayoutEnableType.Enabled, params GUILayoutOption[] options) => EditorGUILayoutTools.DrawObjectField(label, ms, type, allowSceneObjects, enableType, options);
+
+        /// <summary>
+        /// The former name of <see cref="EditorGUILayoutTools.SetGUIEnabledIfPlaying"/> with false.
+        /// </summary>
+        [Obsolete("DisableGUIIfPlaying was renamed to EditorGUILayoutTools.SetGUIEnabledIfPlaying; use EditorGUILayoutTools.SetGUIEnabledIfPlaying instead.")]
+        public static void DisableGUIIfPlaying() => EditorGUILayoutTools.SetGUIEnabledIfPlaying(isEnabled: false);
+
+        /// <summary>
+        /// The former name of <see cref="EditorGUILayoutTools.SetGUIEnabledIfPlaying"/> with true.
+        /// </summary>
+        [Obsolete("EnableGUIIfPlaying was renamed to EditorGUILayoutTools.SetGUIEnabledIfPlaying; use EditorGUILayoutTools.SetGUIEnabledIfPlaying instead.")]
+        public static void EnableGUIIfPlaying() => EditorGUILayoutTools.SetGUIEnabledIfPlaying(isEnabled: true);
+    }
+
     public static class PropertyDrawerToolExtensions
     {
         /// <summary>
@@ -114,7 +155,7 @@ namespace CodeBoost.Unity.Extensions
             if (drawerTool is null)
                 return EditorGUIUtility.singleLineHeight;
 
-            return EditorGUIUtility.singleLineHeight * drawerTool.LineSpacingMultiplier * drawerTool.PropertiesDrawn;
+            return EditorGUIUtility.singleLineHeight * drawerTool.LineSpacingMultiplier * drawerTool.DrawnRowCount;
         }
     }
 
@@ -146,9 +187,14 @@ namespace CodeBoost.Unity.Extensions
         /// </summary>
         public float LineSpacingMultiplier;
         /// <summary>
-        /// The number of entries drawn by this object.
+        /// The number of rows drawn by this object.
         /// </summary>
-        public int PropertiesDrawn;
+        public int DrawnRowCount;
+        /// <summary>
+        /// The former name of <see cref="DrawnRowCount"/>.
+        /// </summary>
+        [Obsolete("PropertiesDrawn was renamed to DrawnRowCount; use DrawnRowCount instead.")]
+        public int PropertiesDrawn { get => DrawnRowCount; set => DrawnRowCount = value; }
         /// <summary>
         /// The additional position Y of the next draw.
         /// </summary>
@@ -159,9 +205,15 @@ namespace CodeBoost.Unity.Extensions
         private readonly int _startingIndent;
 
         /// <summary>
-        /// Sets EditorGUI.Indent to the level it was when initializing this class.
+        /// Restores EditorGUI.indentLevel to the level it was when this object was made.
         /// </summary>
-        public void SetIndentToStarting() => EditorGUI.indentLevel = _startingIndent;
+        public void RestoreStartingIndent() => EditorGUI.indentLevel = _startingIndent;
+
+        /// <summary>
+        /// The former name of <see cref="RestoreStartingIndent"/>.
+        /// </summary>
+        [Obsolete("SetIndentToStarting was renamed to RestoreStartingIndent; use RestoreStartingIndent instead.")]
+        public void SetIndentToStarting() => RestoreStartingIndent();
 
         /// <summary>
         /// Draws a label.
@@ -178,7 +230,7 @@ namespace CodeBoost.Unity.Extensions
         /// </summary>
         public void DrawLabel(GUIContent label, FontStyle labelStyle, int indent)
         {
-            PropertiesDrawn++;
+            DrawnRowCount++;
 
             if (indent != 0)
                 EditorGUI.indentLevel += indent;
@@ -245,7 +297,7 @@ namespace CodeBoost.Unity.Extensions
         /// </summary>
         public void DrawProperty(SerializedProperty serializedProperty, GUIContent label, FontStyle labelStyle, int indent)
         {
-            PropertiesDrawn++;
+            DrawnRowCount++;
 
             EditorGUI.indentLevel += indent;
 

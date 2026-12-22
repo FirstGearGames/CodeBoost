@@ -1,4 +1,5 @@
-﻿using System.Runtime.CompilerServices;
+﻿using System;
+using System.Runtime.CompilerServices;
 
 namespace CodeBoost.Extensions;
 
@@ -10,5 +11,12 @@ public static class BooleanExtensions
     /// <param name="value">Value to convert.</param>
     /// <returns><c>1</c> when the value is <c>true</c>, otherwise <c>0</c>.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static int ToInt(this bool value) => value ? 1 : 0;
+    public static int ToInt32(this bool value) => value ? 1 : 0;
+
+    /// <summary>
+    /// The former name of <see cref="ToInt32"/>.
+    /// </summary>
+    [Obsolete("ToInt was renamed to ToInt32; use ToInt32 instead.")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static int ToInt(this bool value) => value.ToInt32();
 }
