@@ -101,14 +101,14 @@ namespace CodeBoost.Unity.Extensions
                 return 0f;
 
             found = true;
-            bool negativePressed = negativeIa.IsPressed();
-            bool positivePressed = positiveIa.IsPressed();
+            bool isNegativePressed = negativeIa.IsPressed();
+            bool isPositivePressed = positiveIa.IsPressed();
             /* If both are pressed then they cancel each other out.
              * And if neither are pressed then result is naturally
              * 0f. */
-            if (negativePressed == positivePressed)
+            if (isNegativePressed == isPositivePressed)
                 return 0f;
-            else if (negativePressed)
+            else if (isNegativePressed)
                 return -1f;
             else
                 return 1f;
@@ -164,14 +164,14 @@ namespace CodeBoost.Unity.Extensions
                 return 0f;
 
             found = true;
-            bool negativePressed = negativeIa.IsPressed();
-            bool positivePressed = positiveIa.IsPressed();
+            bool isNegativePressed = negativeIa.IsPressed();
+            bool isPositivePressed = positiveIa.IsPressed();
             /* If both are pressed then they cancel each other out.
              * And if neither are pressed then result is naturally
              * 0f. */
-            if (negativePressed == positivePressed)
+            if (isNegativePressed == isPositivePressed)
                 return 0f;
-            else if (negativePressed)
+            else if (isNegativePressed)
                 return -1f;
             else
                 return 1f;

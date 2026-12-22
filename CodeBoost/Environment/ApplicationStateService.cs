@@ -16,9 +16,9 @@ public static class ApplicationStateService
     /// <summary>
     /// Invoked when the ApplicationState is set.
     /// </summary>
-    internal static event ApplicationStateSetEventHandler ApplicationStateSet;
+    internal static event ApplicationStateSetHandler ApplicationStateSet;
 
-    internal delegate void ApplicationStateSetEventHandler(IApplicationState previousApplicationState, IApplicationState nextApplicationState);
+    internal delegate void ApplicationStateSetHandler(IApplicationState previousApplicationState, IApplicationState nextApplicationState);
 
     /// <summary>
     /// The IApplicationState to use.

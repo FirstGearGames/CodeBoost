@@ -27,7 +27,7 @@ namespace CodeBoost.Unity.Types
         /// <summary>
         /// How long, in seconds, a prefab's pool may sit idle or an instance stay parked before it is destroyed. Zero or less keeps them.
         /// </summary>
-        private float _expirationDuration = DefaultExpirationDuration;
+        private float _expirationSeconds = DefaultExpirationSeconds;
         /// <summary>
         /// Every prefab's parked instances, walked one per frame for expiry.
         /// </summary>
@@ -59,7 +59,7 @@ namespace CodeBoost.Unity.Types
         /// <summary>
         /// The expiration duration a pool starts with, in seconds.
         /// </summary>
-        private const float DefaultExpirationDuration = 60f;
+        private const float DefaultExpirationSeconds = 60f;
 
         /// <summary>
         /// Rents an instance of a prefab at the prefab's own position and rotation, with no parent.
@@ -166,7 +166,7 @@ namespace CodeBoost.Unity.Types
         /// them. Makes the pool if there is none, so it applies from the first rent.
         /// </summary>
         /// <param name="expirationSeconds">The duration, in seconds.</param>
-        public static void SetExpirationSeconds(float expirationSeconds) => GetOrCreateInstance()._expirationDuration = expirationSeconds;
+        public static void SetExpirationSeconds(float expirationSeconds) => GetOrCreateInstance()._expirationSeconds = expirationSeconds;
 
         /// <summary>
         /// Rents an instance under a parent.
@@ -244,7 +244,7 @@ namespace CodeBoost.Unity.Types
             if (_returnTimesByInstance.Count > 0)
                 ReturnDueInstances();
 
-            if (_expirationDuration > 0f && _parkedInstancesList.Count > 0)
+            if (_expirationSeconds > 0f && _parkedInstancesList.Count > 0)
                 ExpireNext();
         }
 
@@ -333,9 +333,9 @@ namespace CodeBoost.Unity.Types
 
             ParkedInstances parkedInstances = _parkedInstancesList[_nextExpiryIndex];
 
-            if (Time.time - parkedInstances.LastUsedTime < _expirationDuration)
+            if (Time.time - parkedInstances.LastUsedTime < _expirationSeconds)
             {
-                parkedInstances.DestroyParkedLongerThan(_expirationDuration);
+                parkedInstances.DestroyParkedLongerThan(_expirationSeconds);
                 _nextExpiryIndex++;
 
                 return;

@@ -11,7 +11,7 @@ using CodeBoost.Performance;
 namespace CodeBoost.Types;
 
 /// <summary>
-/// Walks a read-only list in wrap-around batches, remembering the last returned index across calls.
+/// Walks a read-only list in wrap-around batches, remembering the next index across calls.
 /// Each call to an Enumerate overload yields the next slice; once the end of the collection is reached the cursor wraps to zero.
 /// The batch size scales with the elapsed time and the configured sweep window so that one full pass occurs over that window.
 /// </summary>
@@ -32,7 +32,7 @@ public sealed class RoundRobinCursor<T0> : IPoolResettable
     /// The index of the next element to yield. Wraps to zero when it reaches the collection count.
     /// </summary>
     [PoolResettableMember]
-    private uint _lastIndex;
+    private uint _nextIndex;
     /// <summary>
     /// The <see cref="DateTime.UtcNow"/> tick value captured by the previous parameterless <see cref="Enumerate()"/> call. Equals <see cref="UnsetLastCallTicks"/> until the first such call completes.
     /// </summary>
@@ -166,7 +166,7 @@ public sealed class RoundRobinCursor<T0> : IPoolResettable
         _items = null;
         _sweepWindowMilliseconds = 0;
         _lastCallTicks = UnsetLastCallTicks;
-        _lastIndex = 0;
+        _nextIndex = 0;
         _isInitialized = false;
     }
 
@@ -205,7 +205,7 @@ public sealed class RoundRobinCursor<T0> : IPoolResettable
     }
 
     /// <summary>
-    /// A struct enumerator that walks a single batch produced by a <see cref="RoundRobinCursor{T0}"/>, advancing the cursor's last-index as elements are consumed.
+    /// A struct enumerator that walks a single batch produced by a <see cref="RoundRobinCursor{T0}"/>, advancing the cursor's next index as elements are consumed.
     /// </summary>
     public struct BatchEnumerator : IEnumerator<T0>
     {
@@ -237,7 +237,7 @@ public sealed class RoundRobinCursor<T0> : IPoolResettable
         }
 
         /// <summary>
-        /// Advances the enumerator to the next element of the batch and updates the cursor's last-index.
+        /// Advances the enumerator to the next element of the batch and updates the cursor's next index.
         /// </summary>
         /// <returns>True when an element was produced; false when the batch is exhausted.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -257,12 +257,12 @@ public sealed class RoundRobinCursor<T0> : IPoolResettable
             if (collectionCount == 0)
                 return false;
 
-            uint lastIndex = _cursor._lastIndex;
-            if (lastIndex >= collectionCount)
-                lastIndex = 0;
+            uint nextIndex = _cursor._nextIndex;
+            if (nextIndex >= collectionCount)
+                nextIndex = 0;
 
-            Current = collection[(int)lastIndex];
-            _cursor._lastIndex = lastIndex + 1;
+            Current = collection[(int)nextIndex];
+            _cursor._nextIndex = nextIndex + 1;
             _consumedCount++;
 
             return true;

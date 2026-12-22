@@ -22,11 +22,11 @@ public static class ListExtensions
     /// <returns>True if the item was added; otherwise, false.</returns>
     public static bool AddUnique<T0>(this List<T0> list, T0 value)
     {
-        bool contains = list.Contains(value);
-        if (!contains)
+        bool hasValue = list.Contains(value);
+        if (!hasValue)
             list.Add(value);
 
-        return !contains;
+        return !hasValue;
     }
 
     /// <summary>

@@ -444,7 +444,7 @@ public class ResettableRingBuffer<T0> : IPoolResettable, IEnumerable<T0> where T
         /// <summary>
         /// True if currently enumerating.
         /// </summary>
-        private bool Enumerating => _enumeratedRingBuffer is not null;
+        private bool IsEnumerating => _enumeratedRingBuffer is not null;
         /// <summary>
         /// The count of the collection during initialization.
         /// </summary>
@@ -468,7 +468,7 @@ public class ResettableRingBuffer<T0> : IPoolResettable, IEnumerable<T0> where T
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool MoveNext()
         {
-            if (!Enumerating)
+            if (!IsEnumerating)
                 return false;
 
             int written = _enumeratedRingBuffer.Count;

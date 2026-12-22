@@ -50,13 +50,13 @@ namespace CodeBoost.Unity.Extensions
         /// </summary>
         public static void DrawPropertyField(SerializedProperty serializedProperty, GUIContent guiContent = null, EditorLayoutEnableType enableType = EditorLayoutEnableType.Enabled, params GUILayoutOption[] options)
         {
-            bool disable = IsDisableLayoutType(enableType);
-            if (disable)
+            bool isDisabled = IsDisableLayoutType(enableType);
+            if (isDisabled)
                 GUI.enabled = false;
 
             EditorGUILayout.PropertyField(serializedProperty, guiContent, options);
 
-            if (disable)
+            if (isDisabled)
                 GUI.enabled = true;
         }
 
@@ -65,13 +65,13 @@ namespace CodeBoost.Unity.Extensions
         /// </summary>
         public static void DrawObjectField(string label, MonoScript ms, Type type, bool allowSceneObjects, EditorLayoutEnableType enableType = EditorLayoutEnableType.Enabled, params GUILayoutOption[] options)
         {
-            bool disable = IsDisableLayoutType(enableType);
-            if (disable)
+            bool isDisabled = IsDisableLayoutType(enableType);
+            if (isDisabled)
                 GUI.enabled = false;
 
             EditorGUILayout.ObjectField("Script:", ms, type, allowSceneObjects, options);
 
-            if (disable)
+            if (isDisabled)
                 GUI.enabled = true;
         }
 

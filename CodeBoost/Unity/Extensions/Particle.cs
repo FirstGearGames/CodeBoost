@@ -39,11 +39,11 @@ namespace CodeBoost.Unity.Extensions
             if (systems is null)
                 return 0f;
 
-            float playOutDuration = 0f;
+            float playOutSeconds = 0f;
             for (int i = 0; i < systems.Length; i++)
-                playOutDuration = Mathf.Max(playOutDuration, StopParticleSystem(systems[i], isLoopingOnly, stopBehavior));
+                playOutSeconds = Mathf.Max(playOutSeconds, StopParticleSystem(systems[i], isLoopingOnly, stopBehavior));
 
-            return playOutDuration;
+            return playOutSeconds;
         }
 
         /// <summary>
@@ -79,9 +79,9 @@ namespace CodeBoost.Unity.Extensions
                 StopParticleSystem(all, isLoopingOnly, stopBehavior);
             }
 
-            float playOutDuration = 0f;
+            float playOutSeconds = 0f;
             float timeLeft = system.main.duration - system.time;
-            playOutDuration = Mathf.Max(playOutDuration, timeLeft);
+            playOutSeconds = Mathf.Max(playOutSeconds, timeLeft);
 
             if (isLoopingOnly)
             {
@@ -93,7 +93,7 @@ namespace CodeBoost.Unity.Extensions
                 system.Stop(false, stopBehavior);
             }
 
-            return playOutDuration;
+            return playOutSeconds;
         }
 
         /// <summary>
@@ -103,14 +103,14 @@ namespace CodeBoost.Unity.Extensions
         /// <returns>The longest remaining play-out time in seconds.</returns>
         public static float GetLongestPlayOutSeconds(ParticleSystem[] systems)
         {
-            float longestPlayTime = 0f;
+            float longestPlayOutSeconds = 0f;
             for (int i = 0; i < systems.Length; i++)
             {
                 float timeLeft = systems[i].main.duration - systems[i].time;
-                longestPlayTime = Mathf.Max(longestPlayTime, timeLeft);
+                longestPlayOutSeconds = Mathf.Max(longestPlayOutSeconds, timeLeft);
             }
 
-            return longestPlayTime;
+            return longestPlayOutSeconds;
         }
 
         /// <summary>

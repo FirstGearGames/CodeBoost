@@ -28,13 +28,13 @@ public class PolyfillReferenceCheckTests
     [Fact]
     public void Primitives_AnswerFalse_WithoutRecursingForever()
     {
-        Assert.False(Polyfill.ReferenceCheck<int>.Result);
-        Assert.False(Polyfill.ReferenceCheck<byte>.Result);
-        Assert.False(Polyfill.ReferenceCheck<long>.Result);
-        Assert.False(Polyfill.ReferenceCheck<float>.Result);
-        Assert.False(Polyfill.ReferenceCheck<double>.Result);
-        Assert.False(Polyfill.ReferenceCheck<bool>.Result);
-        Assert.False(Polyfill.ReferenceCheck<char>.Result);
+        Assert.False(Polyfill.ReferenceCheck<int>.IsReferenceOrContainsReferences);
+        Assert.False(Polyfill.ReferenceCheck<byte>.IsReferenceOrContainsReferences);
+        Assert.False(Polyfill.ReferenceCheck<long>.IsReferenceOrContainsReferences);
+        Assert.False(Polyfill.ReferenceCheck<float>.IsReferenceOrContainsReferences);
+        Assert.False(Polyfill.ReferenceCheck<double>.IsReferenceOrContainsReferences);
+        Assert.False(Polyfill.ReferenceCheck<bool>.IsReferenceOrContainsReferences);
+        Assert.False(Polyfill.ReferenceCheck<char>.IsReferenceOrContainsReferences);
     }
 
     /// <summary>
@@ -43,7 +43,7 @@ public class PolyfillReferenceCheckTests
     [Fact]
     public void Enum_AnswersFalse()
     {
-        Assert.False(Polyfill.ReferenceCheck<ProbeEnum>.Result);
+        Assert.False(Polyfill.ReferenceCheck<ProbeEnum>.IsReferenceOrContainsReferences);
     }
 
     /// <summary>
@@ -52,8 +52,8 @@ public class PolyfillReferenceCheckTests
     [Fact]
     public void StructOfPrimitives_AnswersFalse()
     {
-        Assert.False(Polyfill.ReferenceCheck<PlainStruct>.Result);
-        Assert.False(Polyfill.ReferenceCheck<Guid>.Result);
+        Assert.False(Polyfill.ReferenceCheck<PlainStruct>.IsReferenceOrContainsReferences);
+        Assert.False(Polyfill.ReferenceCheck<Guid>.IsReferenceOrContainsReferences);
     }
 
     /// <summary>
@@ -62,9 +62,9 @@ public class PolyfillReferenceCheckTests
     [Fact]
     public void ReferenceTypes_AnswerTrue()
     {
-        Assert.True(Polyfill.ReferenceCheck<string>.Result);
-        Assert.True(Polyfill.ReferenceCheck<object>.Result);
-        Assert.True(Polyfill.ReferenceCheck<List<int>>.Result);
+        Assert.True(Polyfill.ReferenceCheck<string>.IsReferenceOrContainsReferences);
+        Assert.True(Polyfill.ReferenceCheck<object>.IsReferenceOrContainsReferences);
+        Assert.True(Polyfill.ReferenceCheck<List<int>>.IsReferenceOrContainsReferences);
     }
 
     /// <summary>
@@ -74,8 +74,8 @@ public class PolyfillReferenceCheckTests
     [Fact]
     public void StructHoldingAReference_AnswersTrue()
     {
-        Assert.True(Polyfill.ReferenceCheck<StructWithReference>.Result);
-        Assert.True(Polyfill.ReferenceCheck<StructNestingAReference>.Result);
+        Assert.True(Polyfill.ReferenceCheck<StructWithReference>.IsReferenceOrContainsReferences);
+        Assert.True(Polyfill.ReferenceCheck<StructNestingAReference>.IsReferenceOrContainsReferences);
     }
 
     /// <summary>
@@ -85,13 +85,13 @@ public class PolyfillReferenceCheckTests
     [Fact]
     public void Walk_AgreesWithTheRuntimeIntrinsic()
     {
-        Assert.Equal(System.Runtime.CompilerServices.RuntimeHelpers.IsReferenceOrContainsReferences<int>(), Polyfill.ReferenceCheck<int>.Result);
-        Assert.Equal(System.Runtime.CompilerServices.RuntimeHelpers.IsReferenceOrContainsReferences<ProbeEnum>(), Polyfill.ReferenceCheck<ProbeEnum>.Result);
-        Assert.Equal(System.Runtime.CompilerServices.RuntimeHelpers.IsReferenceOrContainsReferences<PlainStruct>(), Polyfill.ReferenceCheck<PlainStruct>.Result);
-        Assert.Equal(System.Runtime.CompilerServices.RuntimeHelpers.IsReferenceOrContainsReferences<Guid>(), Polyfill.ReferenceCheck<Guid>.Result);
-        Assert.Equal(System.Runtime.CompilerServices.RuntimeHelpers.IsReferenceOrContainsReferences<string>(), Polyfill.ReferenceCheck<string>.Result);
-        Assert.Equal(System.Runtime.CompilerServices.RuntimeHelpers.IsReferenceOrContainsReferences<StructWithReference>(), Polyfill.ReferenceCheck<StructWithReference>.Result);
-        Assert.Equal(System.Runtime.CompilerServices.RuntimeHelpers.IsReferenceOrContainsReferences<StructNestingAReference>(), Polyfill.ReferenceCheck<StructNestingAReference>.Result);
+        Assert.Equal(System.Runtime.CompilerServices.RuntimeHelpers.IsReferenceOrContainsReferences<int>(), Polyfill.ReferenceCheck<int>.IsReferenceOrContainsReferences);
+        Assert.Equal(System.Runtime.CompilerServices.RuntimeHelpers.IsReferenceOrContainsReferences<ProbeEnum>(), Polyfill.ReferenceCheck<ProbeEnum>.IsReferenceOrContainsReferences);
+        Assert.Equal(System.Runtime.CompilerServices.RuntimeHelpers.IsReferenceOrContainsReferences<PlainStruct>(), Polyfill.ReferenceCheck<PlainStruct>.IsReferenceOrContainsReferences);
+        Assert.Equal(System.Runtime.CompilerServices.RuntimeHelpers.IsReferenceOrContainsReferences<Guid>(), Polyfill.ReferenceCheck<Guid>.IsReferenceOrContainsReferences);
+        Assert.Equal(System.Runtime.CompilerServices.RuntimeHelpers.IsReferenceOrContainsReferences<string>(), Polyfill.ReferenceCheck<string>.IsReferenceOrContainsReferences);
+        Assert.Equal(System.Runtime.CompilerServices.RuntimeHelpers.IsReferenceOrContainsReferences<StructWithReference>(), Polyfill.ReferenceCheck<StructWithReference>.IsReferenceOrContainsReferences);
+        Assert.Equal(System.Runtime.CompilerServices.RuntimeHelpers.IsReferenceOrContainsReferences<StructNestingAReference>(), Polyfill.ReferenceCheck<StructNestingAReference>.IsReferenceOrContainsReferences);
     }
 
     /// <summary>

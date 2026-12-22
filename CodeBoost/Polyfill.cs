@@ -44,7 +44,7 @@ internal static class Polyfill
 
     public static bool IsReferenceOrContainsReferences<T0>() =>
 #if NETSTANDARD2_0
-        ReferenceCheck<T0>.Result;
+        ReferenceCheck<T0>.IsReferenceOrContainsReferences;
 #else
         RuntimeHelpers.IsReferenceOrContainsReferences<T0>();
 #endif
@@ -64,7 +64,7 @@ internal static class Polyfill
         /// <summary>
         /// True when <typeparamref name="T0"/> is a reference type, or a value type holding one anywhere in its layout.
         /// </summary>
-        public static readonly bool Result = Compute(typeof(T0), []);
+        public static readonly bool IsReferenceOrContainsReferences = Compute(typeof(T0), []);
 
         private static bool Compute(Type type, HashSet<Type> visitedTypes)
         {

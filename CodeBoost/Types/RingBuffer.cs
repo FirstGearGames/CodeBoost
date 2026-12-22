@@ -47,7 +47,7 @@ public class RingBuffer<T0> : IEnumerable<T0>
         /// <summary>
         /// True if currently enumerating.
         /// </summary>
-        private bool Enumerating => _enumeratedRingBuffer is not null;
+        private bool IsEnumerating => _enumeratedRingBuffer is not null;
         /// <summary>
         /// The count of the collection during initialization.
         /// </summary>
@@ -71,7 +71,7 @@ public class RingBuffer<T0> : IEnumerable<T0>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool MoveNext()
         {
-            if (!Enumerating)
+            if (!IsEnumerating)
                 return false;
 
             int written = _enumeratedRingBuffer.Count;

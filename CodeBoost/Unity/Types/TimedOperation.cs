@@ -31,13 +31,13 @@ namespace CodeBoost.Unity.Types
         /// </summary>
         private readonly bool _isTimeScaled;
         /// <summary>
-        /// The last times specific key operations were performed.
+        /// The next timestamps stored for operations by key.
         /// </summary>
         private readonly Dictionary<string, float> _nextOperationTimesByKey = new();
         /// <summary>
-        /// The last time a global operation was performed.
+        /// The timestamp stored for the next global operation, in seconds.
         /// </summary>
-        private float _lastGlobalTimeSeconds;
+        private float _nextGlobalTimeSeconds;
 
         /// <summary>
         /// Returns whether the operation can be performed at the configured intervalSeconds.
@@ -48,9 +48,9 @@ namespace CodeBoost.Unity.Types
             float time = _isTimeScaled ? Time.time : Time.unscaledTime;
 
             // If enough time has passed.
-            if (time - _lastGlobalTimeSeconds >= _intervalSeconds)
+            if (time - _nextGlobalTimeSeconds >= _intervalSeconds)
             {
-                _lastGlobalTimeSeconds = time + _intervalSeconds;
+                _nextGlobalTimeSeconds = time + _intervalSeconds;
                 return true;
             }
             // Not enough time passed.
