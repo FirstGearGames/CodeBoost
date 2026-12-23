@@ -3,6 +3,9 @@ using CodeBoost.Performance;
 
 namespace CodeBoost.Extensions;
 
+/// <summary>
+/// Copies the keys or values of a dictionary into a list.
+/// </summary>
 public static class DictionaryExtensions
 {
     /// <summary>

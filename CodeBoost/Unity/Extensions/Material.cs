@@ -6,6 +6,9 @@ using UnityEngine;
 
 namespace CodeBoost.Unity.Extensions
 {
+    /// <summary>
+    /// Reads and writes material colors using the shader color or tint property.
+    /// </summary>
     public static class MaterialExtensions
     {
         /// <summary>
@@ -24,9 +27,10 @@ namespace CodeBoost.Unity.Extensions
         }
 
         /// <summary>
-        /// Sets the color or tint color property for a material.
+        /// Sets the color or tint property supported by the material.
         /// </summary>
-        /// <param name = "material"> </param>
+        /// <param name="material">The material to update.</param>
+        /// <param name="color">The color to assign.</param>
         public static void SetColor(this Material material, Color color)
         {
             if (material.HasProperty("_Color"))

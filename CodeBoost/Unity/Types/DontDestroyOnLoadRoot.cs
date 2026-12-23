@@ -7,6 +7,9 @@ using UnityEngine;
 
 namespace CodeBoost.Unity.Types
 {
+    /// <summary>
+    /// Provides a shared root object that persists when Unity loads a new scene.
+    /// </summary>
     public class DontDestroyOnLoadRoot : MonoBehaviour
     {
         /// <summary>

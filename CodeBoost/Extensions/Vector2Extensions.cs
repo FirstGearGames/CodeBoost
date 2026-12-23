@@ -4,6 +4,9 @@ using System.Runtime.CompilerServices;
 
 namespace CodeBoost.Extensions;
 
+/// <summary>
+/// Provides arithmetic and distance checks for two-dimensional vectors.
+/// </summary>
 public static class Vector2Extensions
 {
     /// <summary>

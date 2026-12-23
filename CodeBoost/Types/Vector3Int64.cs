@@ -4,6 +4,9 @@ using System.Runtime.CompilerServices;
 
 namespace CodeBoost.Types;
 
+/// <summary>
+/// Stores a three-dimensional vector with signed 64-bit components.
+/// </summary>
 [Serializable]
 public struct Vector3Int64
 {

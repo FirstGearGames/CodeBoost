@@ -3,6 +3,9 @@ using System.Runtime.CompilerServices;
 
 namespace CodeBoost.Extensions;
 
+/// <summary>
+/// Converts Boolean values to their integer representations.
+/// </summary>
 public static class BooleanExtensions
 {
     /// <summary>

@@ -5,6 +5,9 @@ using CodeBoost.Performance;
 
 namespace CodeBoost.Extensions;
 
+/// <summary>
+/// Formats sequences and disposes their elements.
+/// </summary>
 public static class EnumerableExtensions
 {
     /// <summary>

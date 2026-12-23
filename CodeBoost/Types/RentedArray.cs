@@ -37,6 +37,9 @@ public readonly struct RentedArray<T0> : IDisposable
     {
     }
 
+    /// <summary>
+    /// Returns the rented array to its original pool. The caller must stop using the array after disposal.
+    /// </summary>
     public void Dispose()
     {
         _pool.Return(Array, Polyfill.IsReferenceOrContainsReferences<T0>());

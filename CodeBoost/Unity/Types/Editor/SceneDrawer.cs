@@ -10,9 +10,13 @@ namespace CodeBoost.Unity.Types.Editors
 {
     /* Source https://forum.unity.com/threads/how-to-link-scenes-in-the-inspector.383140/ */
 
+    /// <summary>
+    /// Displays a scene asset picker and stores the selected scene path in a string property.
+    /// </summary>
     [CustomPropertyDrawer(typeof(SceneAttribute))]
     public class SceneDrawer : PropertyDrawer
     {
+        /// <inheritdoc/>
         public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
         {
             if (property.propertyType == SerializedPropertyType.String)

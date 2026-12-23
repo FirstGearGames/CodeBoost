@@ -4,9 +4,17 @@ using CodeBoost.Mathematics;
 
 namespace CodeBoost.Types;
 
+/// <summary>
+/// Defines lower and upper bounds for byte values.
+/// </summary>
 [Serializable]
 public struct ByteRange
 {
+    /// <summary>
+    /// Creates a range with the supplied bounds.
+    /// </summary>
+    /// <param name="minimum">The lower bound.</param>
+    /// <param name="maximum">The upper bound.</param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public ByteRange(byte minimum, byte maximum)
     {

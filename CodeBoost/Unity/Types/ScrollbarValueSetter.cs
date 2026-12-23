@@ -30,6 +30,11 @@ namespace CodeBoost.Unity.Types
         /// </summary>
         private readonly int _fixFrames;
 
+        /// <summary>
+        /// Configures a scrollbar whose value is reapplied after layout updates.
+        /// </summary>
+        /// <param name="scrollbar">The scrollbar to update.</param>
+        /// <param name="fixFrames">The number of frames to keep applying the requested value.</param>
         public ScrollbarValueSetter(Scrollbar scrollbar, int fixFrames = 2)
         {
             _scrollbar = scrollbar;

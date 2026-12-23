@@ -6,6 +6,9 @@ using CodeBoost.Logging;
 
 namespace CodeBoost.Extensions;
 
+/// <summary>
+/// Inspects enum names, values and underlying numeric ranges.
+/// </summary>
 public static class EnumExtensions
 {
     /// <summary>

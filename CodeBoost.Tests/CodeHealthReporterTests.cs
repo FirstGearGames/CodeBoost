@@ -25,6 +25,16 @@ public class CodeHealthReporterTests
     private const string UnresetMemberDiagnosticId = "CODEHEALTHREPORTER01";
 
     /// <summary>
+    /// Roslyn must be able to load the analyzer without resolving the consumer's runtime assembly.
+    /// </summary>
+    [Fact]
+    public void Analyzer_DoesNotDependOnTheCodeBoostRuntime()
+    {
+        string? runtimeName = typeof(IPoolResettable).Assembly.GetName().Name;
+        Assert.DoesNotContain(typeof(MainAnalyzer).Assembly.GetReferencedAssemblies(), reference => reference.Name == runtimeName);
+    }
+
+    /// <summary>
     /// A type that lists <see cref="IPoolResettable"/> itself has its unreset members reported.
     /// </summary>
     [Fact]

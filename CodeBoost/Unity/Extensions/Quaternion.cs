@@ -8,18 +8,30 @@ using Quaternion = System.Numerics.Quaternion;
 
 namespace CodeBoost.Unity.Extensions
 {
+    /// <summary>
+    /// Converts rotations between Unity and System.Numerics and compares quaternion values.
+    /// </summary>
     public static class QuaternionExtensions
     {
+        /// <summary>
+        /// Converts a Unity rotation to a System.Numerics quaternion without changing its components.
+        /// </summary>
         public static Quaternion ToNative(this UnityEngine.Quaternion value) => new(value.x, value.y, value.z, value.w);
+        /// <summary>
+        /// Converts a System.Numerics rotation to a Unity quaternion without changing its components.
+        /// </summary>
         public static UnityEngine.Quaternion ToUnity(this Quaternion value) => new(value.X, value.Y, value.Z, value.W);
 
         /// <summary>
-        /// Returns how fast an object must rotate over the durationSeconds to reach the goal.
+        /// Calculates the angular speed needed to reach a rotation.
         /// </summary>
-        /// <param name = "goal"> Quaternion to measure distance against. </param>
-        /// <param name = "durationSeconds"> How long it should take to move to goal. </param>
-        /// <param name = "interval"> A multiplier applied towards interval. Typically this is used for ticks passed. </param>
-        /// <returns>Returns the rate at which the object must rotate to reach the goal.</returns>
+        /// <param name="a">The starting rotation.</param>
+        /// <param name="goal">The target rotation.</param>
+        /// <param name="durationSeconds">The duration of one interval in seconds.</param>
+        /// <param name="angle">The angular distance in degrees.</param>
+        /// <param name="interval">The number of intervals available to rotate.</param>
+        /// <param name="tolerance">Reserved for compatibility. This method always measures the precise angle.</param>
+        /// <returns>The angular speed in degrees per second.</returns>
         public static float GetRate(this UnityEngine.Quaternion a, UnityEngine.Quaternion goal, float durationSeconds, out float angle, uint interval = 1, float tolerance = 0f)
         {
             angle = a.Angle(goal, true);
@@ -37,10 +49,12 @@ namespace CodeBoost.Unity.Extensions
         public static UnityEngine.Quaternion Add(this UnityEngine.Quaternion a, UnityEngine.Quaternion b) => a * b;
 
         /// <summary>
-        /// Returns whether two quaternions match.
+        /// Compares two rotations.
         /// </summary>
-        /// <param name = "isPrecise"> True to use a custom implementation with no error tolerance. False to use Unity's implementation which may return a match even when not true due to error tolerance. </param>
-        /// <returns>Returns true if the two quaternions match; otherwise, false.</returns>
+        /// <param name="a">The first rotation.</param>
+        /// <param name="b">The second rotation.</param>
+        /// <param name="isPrecise">True to require exact equality of all four components. False to use Unity’s rotation comparison.</param>
+        /// <returns>True if the rotations match under the chosen comparison.</returns>
         public static bool Matches(this UnityEngine.Quaternion a, UnityEngine.Quaternion b, bool isPrecise = false)
         {
             if (isPrecise)
@@ -49,10 +63,12 @@ namespace CodeBoost.Unity.Extensions
         }
 
         /// <summary>
-        /// Returns the angle between two quaternions.
+        /// Measures the angle between two rotations.
         /// </summary>
-        /// <param name = "isPrecise"> True to use a custom implementation with no error tolerance. False to use Unity's implementation which may return 0f due to error tolerance, even while there is a difference. </param>
-        /// <returns>Returns the angle between the two quaternions.</returns>
+        /// <param name="a">The first rotation.</param>
+        /// <param name="b">The second rotation.</param>
+        /// <param name="isPrecise">True to compute the angle without Unity’s near-equality tolerance.</param>
+        /// <returns>The angular distance in degrees.</returns>
         public static float Angle(this UnityEngine.Quaternion a, UnityEngine.Quaternion b, bool isPrecise = false)
         {
             if (isPrecise)

@@ -9,6 +9,9 @@ using UnityEngine.SceneManagement;
 
 namespace CodeBoost.Unity.Extensions
 {
+    /// <summary>
+    /// Checks for destroyed objects and finds components across Unity scenes.
+    /// </summary>
     public static class GameObjectExtensions
     {
         /// <summary>
@@ -23,11 +26,14 @@ namespace CodeBoost.Unity.Extensions
         }
 
         /// <summary>
-        /// Finds all objects in the scene of the specified type. This method is very expensive.
+        /// Searches the selected scenes and optionally the persistent root for components.
         /// </summary>
-        /// <typeparam name = "T"> </typeparam>
-        /// <param name = "isLoadedSceneOnly"> True if the scene must be fully loaded before trying to seek objects. </param>
-        /// <returns>Returns a list containing all objects of the specified type found in the scene.</returns>
+        /// <typeparam name="T0">The component type to find.</typeparam>
+        /// <param name="isActiveSceneOnly">True to restrict the scene search to the active scene.</param>
+        /// <param name="isLoadedSceneOnly">True to skip scenes that have not finished loading.</param>
+        /// <param name="isDontDestroyOnLoadRootIncluded">True to also search the persistent root and its children.</param>
+        /// <param name="includeInactive">True to include inactive children.</param>
+        /// <returns>A new list of matching components.</returns>
         public static List<T0> FindAllObjectsOfType<T0>(bool isActiveSceneOnly = true, bool isLoadedSceneOnly = false, bool isDontDestroyOnLoadRootIncluded = true, bool includeInactive = true)
         {
             List<T0> results = new();

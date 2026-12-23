@@ -7,33 +7,40 @@ using UnityEngine;
 
 namespace CodeBoost.Unity.Extensions
 {
+    /// <summary>
+    /// Stops particle systems and estimates how long their remaining particles will play.
+    /// </summary>
     public static class ParticleExtensions
     {
         /// <summary>
-        /// Calls stop on the specified particle systems.
+        /// Stops particle emission and estimates the time left in the current cycle.
         /// </summary>
-        /// <param name = "systems"> </param>
-        /// <returns>Returns the time required for the particle systems to play out.</returns>
+        /// <param name="systems">The particle systems to inspect.</param>
+        /// <param name="isLoopingOnly">True to stop only looping systems.</param>
+        /// <returns>The longest remaining cycle time in seconds, or zero for a null or empty array.</returns>
         public static float StopParticleSystem(ParticleSystem[] systems, bool isLoopingOnly)
         {
             return StopParticleSystem(systems, isLoopingOnly, ParticleSystemStopBehavior.StopEmitting);
         }
 
         /// <summary>
-        /// Calls stop on the specified particle systems while returning the time required to play out.
+        /// Stops particle emission and estimates the time left in the current cycle.
         /// </summary>
-        /// <param name = "systems"> </param>
-        /// <returns>Returns the time required for the particle systems to play out.</returns>
+        /// <param name="systems">The particle systems to inspect.</param>
+        /// <param name="stopBehavior">Controls whether stopping also clears existing particles.</param>
+        /// <returns>The longest remaining cycle time in seconds, or zero for a null or empty array.</returns>
         public static float StopParticleSystem(ParticleSystem[] systems, ParticleSystemStopBehavior stopBehavior = ParticleSystemStopBehavior.StopEmitting)
         {
             return StopParticleSystem(systems, false, stopBehavior);
         }
 
         /// <summary>
-        /// Calls stop on the specified particle systems while returning the time required to play out.
+        /// Stops particle emission and estimates the time left in the current cycle.
         /// </summary>
-        /// <param name = "systems"> </param>
-        /// <returns>Returns the time required for the particle systems to play out.</returns>
+        /// <param name="systems">The particle systems to inspect.</param>
+        /// <param name="isLoopingOnly">True to stop only looping systems.</param>
+        /// <param name="stopBehavior">Controls whether stopping also clears existing particles.</param>
+        /// <returns>The longest remaining cycle time in seconds, or zero for a null or empty array.</returns>
         public static float StopParticleSystem(ParticleSystem[] systems, bool isLoopingOnly, ParticleSystemStopBehavior stopBehavior = ParticleSystemStopBehavior.StopEmitting)
         {
             if (systems is null)
@@ -47,28 +54,37 @@ namespace CodeBoost.Unity.Extensions
         }
 
         /// <summary>
-        /// Calls stop on the specified particle system.
+        /// Stops particle emission and estimates the time left in the current cycle.
         /// </summary>
-        /// <param name = "systems"> </param>
-        /// <returns>Returns the time required for the particle system to play out.</returns>
+        /// <param name="system">The particle system to inspect.</param>
+        /// <param name="isLoopingOnly">True to stop only looping systems.</param>
+        /// <param name="isCascadedToChildren">True to apply the same stop settings to child systems.</param>
+        /// <returns>The remaining cycle time of the supplied system in seconds, or zero for a null system.</returns>
         public static float StopParticleSystem(ParticleSystem system, bool isLoopingOnly, bool isCascadedToChildren = false)
         {
             return StopParticleSystem(system, isLoopingOnly, ParticleSystemStopBehavior.StopEmitting, isCascadedToChildren);
         }
 
         /// <summary>
-        /// Calls stop on the specified particle system while returning the time required to play out.
+        /// Stops particle emission and estimates the time left in the current cycle.
         /// </summary>
-        /// <param name = "systems"> </param>
-        /// <returns>Returns the time required for the particle system to play out.</returns>
+        /// <param name="system">The particle system to inspect.</param>
+        /// <param name="stopBehavior">Controls whether stopping also clears existing particles.</param>
+        /// <param name="isCascadedToChildren">True to apply the same stop settings to child systems.</param>
+        /// <returns>The remaining cycle time of the supplied system in seconds, or zero for a null system.</returns>
         public static float StopParticleSystem(ParticleSystem system, ParticleSystemStopBehavior stopBehavior = ParticleSystemStopBehavior.StopEmitting, bool isCascadedToChildren = false)
         {
             return StopParticleSystem(system, false, stopBehavior, isCascadedToChildren);
         }
 
         /// <summary>
-        /// Calls stop on the specified particle system while returning the time required to play out.
+        /// Stops particle emission and estimates the time left in the current cycle.
         /// </summary>
+        /// <param name="system">The particle system to inspect.</param>
+        /// <param name="isLoopingOnly">True to stop only looping systems.</param>
+        /// <param name="stopBehavior">Controls whether stopping also clears existing particles.</param>
+        /// <param name="isCascadedToChildren">True to apply the same stop settings to child systems.</param>
+        /// <returns>The remaining cycle time of the supplied system in seconds, or zero for a null system.</returns>
         public static float StopParticleSystem(ParticleSystem system, bool isLoopingOnly, ParticleSystemStopBehavior stopBehavior = ParticleSystemStopBehavior.StopEmitting, bool isCascadedToChildren = false)
         {
             if (system is null)

@@ -161,6 +161,7 @@ public sealed class RoundRobinCursor<T0> : IPoolResettable
         return new(this, batchSize);
     }
 
+    /// <inheritdoc/>
     public void OnReturn()
     {
         _items = null;
@@ -170,6 +171,7 @@ public sealed class RoundRobinCursor<T0> : IPoolResettable
         _isInitialized = false;
     }
 
+    /// <inheritdoc/>
     public void OnRent() { }
 
     /// <summary>
@@ -279,6 +281,7 @@ public sealed class RoundRobinCursor<T0> : IPoolResettable
 
         object IEnumerator.Current => Current;
 
+        /// <inheritdoc/>
         public void Dispose() { }
     }
 }

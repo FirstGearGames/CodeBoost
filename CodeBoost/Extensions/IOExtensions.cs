@@ -8,6 +8,9 @@ using CodeBoost.Types;
 
 namespace CodeBoost.Extensions;
 
+/// <summary>
+/// Writes files, normalizes paths and enumerates directory contents.
+/// </summary>
 public static class IoExtensions
 {
     /// <summary>

@@ -385,10 +385,10 @@ public class ResettableRingBuffer<T0> : IPoolResettable, IEnumerable<T0> where T
     /// <inheritdoc/>
     public void OnReturn()
     {
-        Clear();
-
+        // A reused buffer can be returned before the caller initializes it.
         if (Collection is not null)
         {
+            Clear();
             TrackedArrayPool<T0>.Return(Collection, Polyfill.IsReferenceOrContainsReferences<T0>());
             Collection = null;
         }
@@ -396,6 +396,7 @@ public class ResettableRingBuffer<T0> : IPoolResettable, IEnumerable<T0> where T
         IsInitialized = false;
     }
 
+    /// <inheritdoc/>
     public void OnRent() { }
     /// <summary>
     /// Returns an enumerator for the collection.
@@ -450,6 +451,9 @@ public class ResettableRingBuffer<T0> : IPoolResettable, IEnumerable<T0> where T
         /// </summary>
         private int _initializeCollectionCount;
 
+        /// <summary>
+        /// Captures the current contents of a nonempty buffer for iteration from its oldest entry.
+        /// </summary>
         public void Initialize(ResettableRingBuffer<T0> ringBuffer)
         {
             // if none are written then return.
@@ -465,6 +469,7 @@ public class ResettableRingBuffer<T0> : IPoolResettable, IEnumerable<T0> where T
             Current = default;
         }
 
+        /// <inheritdoc/>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool MoveNext()
         {
@@ -511,6 +516,7 @@ public class ResettableRingBuffer<T0> : IPoolResettable, IEnumerable<T0> where T
         }
 
         object IEnumerator.Current => Current;
+        /// <inheritdoc/>
         public void Dispose() { }
     }
 }

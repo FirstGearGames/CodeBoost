@@ -5,6 +5,9 @@ using CodeBoost.Mathematics;
 
 namespace CodeBoost.Extensions;
 
+/// <summary>
+/// Converts unsigned 64-bit values, decodes ZigZag integers and calculates packed byte counts.
+/// </summary>
 public static class UInt64Extensions
 {
     /// <summary>

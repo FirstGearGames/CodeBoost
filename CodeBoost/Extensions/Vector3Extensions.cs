@@ -4,6 +4,9 @@ using System.Runtime.CompilerServices;
 
 namespace CodeBoost.Extensions;
 
+/// <summary>
+/// Provides arithmetic, distance checks and quantization for three-dimensional vectors.
+/// </summary>
 public static class Vector3Extensions
 {
     /// <summary>

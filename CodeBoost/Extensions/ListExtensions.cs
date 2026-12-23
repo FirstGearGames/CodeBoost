@@ -5,6 +5,9 @@ using CodeBoost.Types;
 
 namespace CodeBoost.Extensions;
 
+/// <summary>
+/// Provides list operations for ordered insertion, removal and shuffling.
+/// </summary>
 public static class ListExtensions
 {
     /// <summary>

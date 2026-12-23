@@ -4,6 +4,9 @@ using System.Runtime.CompilerServices;
 
 namespace CodeBoost.Extensions;
 
+/// <summary>
+/// Provides range checks, comparisons and rounding operations for double-precision values.
+/// </summary>
 public static class DoubleExtensions
 {
     /// <summary>

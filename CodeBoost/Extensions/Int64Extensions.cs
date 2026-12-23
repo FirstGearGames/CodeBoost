@@ -3,6 +3,9 @@ using System.Runtime.CompilerServices;
 
 namespace CodeBoost.Extensions;
 
+/// <summary>
+/// Provides signed 64-bit conversions, clamping and ZigZag encoding.
+/// </summary>
 public static class Int64Extensions
 {
     /// <summary>

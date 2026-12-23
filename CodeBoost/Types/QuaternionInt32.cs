@@ -4,6 +4,9 @@ using System.Runtime.CompilerServices;
 
 namespace CodeBoost.Types;
 
+/// <summary>
+/// Stores a quaternion with signed 32-bit components.
+/// </summary>
 [Serializable]
 public struct QuaternionInt32
 {

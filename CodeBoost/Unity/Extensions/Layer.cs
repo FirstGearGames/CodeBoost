@@ -9,6 +9,9 @@ using UnityEngine;
 
 namespace CodeBoost.Unity.Extensions
 {
+    /// <summary>
+    /// Builds layer masks from the physics collision matrix.
+    /// </summary>
     public static class LayerExtensions
     {
         /* The collision layer mask methods are an implementation from this

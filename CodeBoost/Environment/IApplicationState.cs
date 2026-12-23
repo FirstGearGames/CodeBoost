@@ -1,5 +1,8 @@
 namespace CodeBoost.Environment;
 
+/// <summary>
+/// Exposes host application state, focus changes and shutdown to CodeBoost.
+/// </summary>
 public interface IApplicationState
 {
     /// <summary>

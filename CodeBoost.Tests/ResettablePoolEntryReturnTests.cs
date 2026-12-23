@@ -143,6 +143,38 @@ public class ResettablePoolEntryReturnTests
     }
 
     /// <summary>
+    /// A caller can return a reused buffer before initialization and initialize it on a later rental.
+    /// </summary>
+    [Fact]
+    public void ResettableRingBuffer_ReturnBeforeInitialization_AllowsReuse()
+    {
+        ResettableRingBuffer<RingEntry> firstResettableRingBuffer = ResettableObjectPool<ResettableRingBuffer<RingEntry>>.Rent();
+        ResettableObjectPool<ResettableRingBuffer<RingEntry>>.Return(firstResettableRingBuffer);
+
+        ResettableRingBuffer<RingEntry> unusedResettableRingBuffer = ResettableObjectPool<ResettableRingBuffer<RingEntry>>.Rent();
+        Assert.Same(firstResettableRingBuffer, unusedResettableRingBuffer);
+        Assert.False(unusedResettableRingBuffer.IsInitialized);
+        Assert.Null(unusedResettableRingBuffer.Collection);
+        ResettableObjectPool<ResettableRingBuffer<RingEntry>>.Return(unusedResettableRingBuffer);
+
+        ResettableRingBuffer<RingEntry> reusedResettableRingBuffer = ResettableObjectPool<ResettableRingBuffer<RingEntry>>.Rent();
+        try
+        {
+            Assert.Same(firstResettableRingBuffer, reusedResettableRingBuffer);
+            Assert.Null(reusedResettableRingBuffer.Collection);
+            reusedResettableRingBuffer.Initialize(8);
+            Assert.True(reusedResettableRingBuffer.IsInitialized);
+            Assert.Equal(8, reusedResettableRingBuffer.Capacity);
+            Assert.Equal(0, reusedResettableRingBuffer.Count);
+            Assert.Equal(0, reusedResettableRingBuffer.WriteIndex);
+        }
+        finally
+        {
+            ResettableObjectPool<ResettableRingBuffer<RingEntry>>.Return(reusedResettableRingBuffer);
+        }
+    }
+
+    /// <summary>
     /// Entries cleared from a reset RingBuffer re-enter their object pool.
     /// </summary>
     [Fact]

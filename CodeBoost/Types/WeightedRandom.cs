@@ -5,6 +5,9 @@ using CodeBoost.Performance;
 
 namespace CodeBoost.Types;
 
+/// <summary>
+/// Selects entries from a collection according to their relative weights.
+/// </summary>
 public static class Weighted
 {
     /// <summary>

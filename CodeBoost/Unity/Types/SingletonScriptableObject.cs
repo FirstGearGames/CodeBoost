@@ -12,6 +12,9 @@ namespace CodeBoost.Unity.Types
     public abstract class SingletonScriptableObject<T0> : ScriptableObject where T0 : ScriptableObject
     {
         private static T0 _instance;
+        /// <summary>
+        /// Gets the cached instance or looks up the single loaded asset of this type. Logs an error and returns null if the lookup finds zero or multiple matches.
+        /// </summary>
         public static T0 Instance
         {
             get

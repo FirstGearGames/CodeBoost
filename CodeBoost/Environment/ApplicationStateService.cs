@@ -2,6 +2,9 @@ using System;
 
 namespace CodeBoost.Environment;
 
+/// <summary>
+/// Provides access to the host application's state and lifecycle through the registered provider.
+/// </summary>
 public static class ApplicationStateService
 {
     /// <summary>

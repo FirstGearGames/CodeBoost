@@ -5,6 +5,9 @@ using SystemVector3 = System.Numerics.Vector3;
 
 namespace CodeBoost.Types;
 
+/// <summary>
+/// Defines lower and upper bounds for each component of a three-dimensional vector.
+/// </summary>
 [Serializable]
 public struct Vector3Range
 {

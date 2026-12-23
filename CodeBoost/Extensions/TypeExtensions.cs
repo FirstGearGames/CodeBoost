@@ -2,6 +2,9 @@
 
 namespace CodeBoost.Extensions;
 
+/// <summary>
+/// Retrieves type names for use in diagnostics and reflection.
+/// </summary>
 public static partial class TypeExtensions
 {
     /// <summary>

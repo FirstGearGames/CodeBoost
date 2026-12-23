@@ -4,9 +4,17 @@ using CodeBoost.Mathematics;
 
 namespace CodeBoost.Types;
 
+/// <summary>
+/// Defines lower and upper bounds for signed integer values.
+/// </summary>
 [Serializable]
 public struct IntRange
 {
+    /// <summary>
+    /// Creates a range with the supplied bounds.
+    /// </summary>
+    /// <param name="minimum">The lower bound.</param>
+    /// <param name="maximum">The upper bound.</param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IntRange(int minimum, int maximum)
     {

@@ -7,6 +7,9 @@ namespace CodeBoost;
 
 internal static class Polyfill
 {
+    /// <summary>
+    /// Returns the value limited to the specified minimum and maximum.
+    /// </summary>
     public static int Clamp(int value, int min, int max) =>
 #if NETSTANDARD2_0
         value < min ? min : value > max ? max : value;
@@ -14,6 +17,9 @@ internal static class Polyfill
         Math.Clamp(value, min, max);
 #endif
 
+    /// <summary>
+    /// Returns the value limited to the specified minimum and maximum.
+    /// </summary>
     public static long Clamp(long value, long min, long max) =>
 #if NETSTANDARD2_0
         value < min ? min : value > max ? max : value;
@@ -21,6 +27,9 @@ internal static class Polyfill
         Math.Clamp(value, min, max);
 #endif
 
+    /// <summary>
+    /// Returns the value limited to the specified minimum and maximum.
+    /// </summary>
     public static float Clamp(float value, float min, float max) =>
 #if NETSTANDARD2_0
         value < min ? min : value > max ? max : value;
@@ -28,6 +37,9 @@ internal static class Polyfill
         Math.Clamp(value, min, max);
 #endif
 
+    /// <summary>
+    /// Returns the value limited to the specified minimum and maximum.
+    /// </summary>
     public static double Clamp(double value, double min, double max) =>
 #if NETSTANDARD2_0
         value < min ? min : value > max ? max : value;
@@ -35,6 +47,9 @@ internal static class Polyfill
         Math.Clamp(value, min, max);
 #endif
 
+    /// <summary>
+    /// Returns the value limited to the specified minimum and maximum.
+    /// </summary>
     public static byte Clamp(byte value, byte min, byte max) =>
 #if NETSTANDARD2_0
         value < min ? min : value > max ? max : value;
@@ -42,6 +57,9 @@ internal static class Polyfill
         Math.Clamp(value, min, max);
 #endif
 
+    /// <summary>
+    /// Returns whether the type is a reference type or contains managed references.
+    /// </summary>
     public static bool IsReferenceOrContainsReferences<T0>() =>
 #if NETSTANDARD2_0
         ReferenceCheck<T0>.IsReferenceOrContainsReferences;
@@ -92,6 +110,9 @@ internal static class Polyfill
     }
 
 #if NETSTANDARD2_0
+    /// <summary>
+    /// Removes the top item if one exists. An empty stack returns false and sets the result to its default value.
+    /// </summary>
     public static bool TryPop<T0>(this Stack<T0> stack, out T0 result)
     {
         if (stack.Count == 0)

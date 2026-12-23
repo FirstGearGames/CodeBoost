@@ -5,6 +5,9 @@ using CodeBoost.Mathematics;
 
 namespace CodeBoost.Types;
 
+/// <summary>
+/// Defines lower and upper bounds for each component of a two-dimensional vector.
+/// </summary>
 [Serializable]
 public struct Vector2Range
 {

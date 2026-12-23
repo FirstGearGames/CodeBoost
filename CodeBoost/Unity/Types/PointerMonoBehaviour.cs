@@ -8,6 +8,9 @@ using UnityEngine.EventSystems;
 
 namespace CodeBoost.Unity.Types
 {
+    /// <summary>
+    /// Routes pointer entry, exit, press and release events to two state callbacks.
+    /// </summary>
     public abstract class PointerMonoBehaviour : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler
     {
         /// <summary>
@@ -30,7 +33,17 @@ namespace CodeBoost.Unity.Types
         /// </summary>
         public void OnPointerUp(PointerEventData eventData) => OnPressed(false, eventData);
 
+        /// <summary>
+        /// Runs when a pointer enters or leaves the target.
+        /// </summary>
+        /// <param name="isHovered">True on entry and false on exit.</param>
+        /// <param name="eventData">The pointer event that changed the hover state.</param>
         public virtual void OnHovered(bool isHovered, PointerEventData eventData) { }
+        /// <summary>
+        /// Runs when a pointer presses or releases the target.
+        /// </summary>
+        /// <param name="isPressed">True on press and false on release.</param>
+        /// <param name="eventData">The pointer event that changed the pressed state.</param>
         public virtual void OnPressed(bool isPressed, PointerEventData eventData) { }
     }
 }

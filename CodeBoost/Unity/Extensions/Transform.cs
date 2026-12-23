@@ -8,12 +8,16 @@ using CodeBoost.Performance;
 
 namespace CodeBoost.Unity.Extensions
 {
+    /// <summary>
+    /// Provides transform parenting, layout and screen position helpers.
+    /// </summary>
     public static class TransformExtensions
     {
         /// <summary>
-        /// Returns the sizeDelta halved.
+        /// Halves the size delta of a rectangle.
         /// </summary>
-        /// <param name="isScaled">True to multiply the size by the RectTransform scale.</param>
+        /// <param name="rectTransform">The rectangle to measure.</param>
+        /// <param name="isScaled">True to apply the transform scale before halving the size delta.</param>
         public static Vector2 GetHalfSizeDelta(this RectTransform rectTransform, bool isScaled = false)
         {
             Vector2 sizeDelta = isScaled ? rectTransform.GetScaledSizeDelta() : rectTransform.sizeDelta;
@@ -41,10 +45,11 @@ namespace CodeBoost.Unity.Extensions
         public static Vector2 SizeDeltaScaled(this RectTransform rectTransform) => rectTransform.GetScaledSizeDelta();
 
         /// <summary>
-        /// Returns a position for the UnityRectTransform, ensuring it is fully on the screen.
+        /// Adjusts a desired position to keep the rectangle on the screen.
         /// </summary>
-        /// <param name = "desiredPosition"> Preferred position for the UnityRectTransform. </param>
-        /// <param name = "padding"> How much padding the Transform must be from the screen edges. </param>
+        /// <param name="rectTransform">The rectangle to measure.</param>
+        /// <param name="desiredPosition">The requested position.</param>
+        /// <param name="padding">The horizontal and vertical margins from the screen edges.</param>
         public static Vector3 GetOnScreenPosition(this RectTransform rectTransform, Vector3 desiredPosition, Vector2 padding)
         {
             if (rectTransform is null)
@@ -72,9 +77,10 @@ namespace CodeBoost.Unity.Extensions
         }
 
         /// <summary>
-        /// Sets a parent for src while maintaining the position, rotation, and scale of src.
+        /// Changes the parent while preserving world position, world rotation and local scale.
         /// </summary>
-        /// <param name = "parent"> Transform to become a child of. </param>
+        /// <param name="src">The transform to reparent.</param>
+        /// <param name="parent">The new parent.</param>
         public static void SetParentAndKeepTransform(this Transform src, Transform parent)
         {
             Vector3 pos = src.position;
@@ -130,13 +136,13 @@ namespace CodeBoost.Unity.Extensions
         }
 
         /// <summary>
-        /// Gets the components in children and optionally the parent.
+        /// Collects matching components from a transform hierarchy.
         /// </summary>
-        /// <typeparam name = "T"> </typeparam>
-        /// <param name = "results"> </param>
-        /// <param name = "parent"> </param>
-        /// <param name = "isParentIncluded"> </param>
-        /// <param name = "includeInactive"> </param>
+        /// <typeparam name="T0">The component type to find.</typeparam>
+        /// <param name="parent">The root of the hierarchy to search.</param>
+        /// <param name="results">The list that receives matching components.</param>
+        /// <param name="isParentIncluded">True to include components on the root itself.</param>
+        /// <param name="includeInactive">True to include inactive descendants.</param>
         public static void GetComponentsInChildren<T0>(this Transform parent, List<T0> results, bool isParentIncluded = true, bool includeInactive = false) where T0 : Component
         {
             if (!isParentIncluded)
@@ -181,10 +187,11 @@ namespace CodeBoost.Unity.Extensions
         }
 
         /// <summary>
-        /// Sets the position of this Transform.
+        /// Sets the transform position in local or world space.
         /// </summary>
-        /// <param name = "t"> </param>
-        /// <param name = "isLocalSpace"> </param>
+        /// <param name="t">The transform to update.</param>
+        /// <param name="isLocalSpace">True to use coordinates relative to the parent. False to use world coordinates.</param>
+        /// <param name="position">The position to assign.</param>
         public static void SetPosition(this Transform t, bool isLocalSpace, Vector3 position)
         {
             if (isLocalSpace)
@@ -194,10 +201,11 @@ namespace CodeBoost.Unity.Extensions
         }
 
         /// <summary>
-        /// Sets the position of this Transform.
+        /// Sets the transform rotation in local or world space.
         /// </summary>
-        /// <param name = "t"> </param>
-        /// <param name = "isLocalSpace"> </param>
+        /// <param name="t">The transform to update.</param>
+        /// <param name="isLocalSpace">True to use coordinates relative to the parent. False to use world coordinates.</param>
+        /// <param name="rotation">The rotation to assign.</param>
         public static void SetRotation(this Transform t, bool isLocalSpace, Quaternion rotation)
         {
             if (isLocalSpace)
@@ -207,10 +215,10 @@ namespace CodeBoost.Unity.Extensions
         }
 
         /// <summary>
-        /// Sets the position of this Transform.
+        /// Sets the local scale of a transform.
         /// </summary>
-        /// <param name = "t"> </param>
-        /// <param name = "localSpace"> </param>
+        /// <param name="t">The transform to update.</param>
+        /// <param name="scale">The scale relative to the parent.</param>
         public static void SetScale(this Transform t, Vector3 scale)
         {
             t.localScale = scale;

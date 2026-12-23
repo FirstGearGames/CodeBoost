@@ -6,8 +6,17 @@ using UnityEngine;
 
 namespace CodeBoost.Unity.Extensions
 {
+    /// <summary>
+    /// Calculates world-space shapes for three-dimensional physics queries.
+    /// </summary>
     public static class ColliderExtensions
     {
+        /// <summary>
+        /// Computes the world center and scaled half extents of a box for an overlap query.
+        /// </summary>
+        /// <param name="boxCollider">The source box.</param>
+        /// <param name="center">The world position of the box center.</param>
+        /// <param name="halfExtents">Half the scaled size along each box axis.</param>
         public static void GetBoxOverlapShape(this BoxCollider boxCollider, out Vector3 center, out Vector3 halfExtents)
         {
             Transform cachedTransform = boxCollider.transform;
@@ -33,6 +42,13 @@ namespace CodeBoost.Unity.Extensions
         [System.Obsolete("GetBoxOverlapParams was renamed to GetBoxOverlapShape; use GetBoxOverlapShape instead.")]
         public static void GetBoxOverlapParams(this BoxCollider boxCollider, out Vector3 center, out Vector3 halfExtents) => boxCollider.GetBoxOverlapShape(out center, out halfExtents);
 
+        /// <summary>
+        /// Computes the world-space end spheres of a capsule for a cast.
+        /// </summary>
+        /// <param name="capsuleCollider">The source capsule.</param>
+        /// <param name="point1">The center of the first end sphere.</param>
+        /// <param name="point2">The center of the opposite end sphere.</param>
+        /// <param name="radius">The scaled radius shared by both spheres.</param>
         public static void GetCapsuleCastShape(this CapsuleCollider capsuleCollider, out Vector3 point1, out Vector3 point2, out float radius)
         {
             Transform cachedTransform = capsuleCollider.transform;
@@ -112,6 +128,12 @@ namespace CodeBoost.Unity.Extensions
         [System.Obsolete("GetCapsuleCastParams was renamed to GetCapsuleCastShape; use GetCapsuleCastShape instead.")]
         public static void GetCapsuleCastParams(this CapsuleCollider capsuleCollider, out Vector3 point1, out Vector3 point2, out float radius) => capsuleCollider.GetCapsuleCastShape(out point1, out point2, out radius);
 
+        /// <summary>
+        /// Computes a sphere for an overlap query.
+        /// </summary>
+        /// <param name="sphereCollider">The source sphere.</param>
+        /// <param name="center">The world position of the sphere center.</param>
+        /// <param name="radius">The radius scaled by the largest absolute scale component.</param>
         public static void GetSphereOverlapShape(this SphereCollider sphereCollider, out Vector3 center, out float radius)
         {
             Transform cachedTransform = sphereCollider.transform;
@@ -138,8 +160,17 @@ namespace CodeBoost.Unity.Extensions
         public static void GetSphereOverlapParams(this SphereCollider sphereCollider, out Vector3 center, out float radius) => sphereCollider.GetSphereOverlapShape(out center, out radius);
     }
 
+    /// <summary>
+    /// Calculates world-space shapes for two-dimensional overlap queries.
+    /// </summary>
     public static class Collider2DExtensions
     {
+        /// <summary>
+        /// Computes the world center and scaled half extents of a two-dimensional box.
+        /// </summary>
+        /// <param name="boxCollider">The source box.</param>
+        /// <param name="center">The transformed collider offset.</param>
+        /// <param name="halfExtents">Half the scaled size along each box axis.</param>
         public static void GetBox2DOverlapShape(this BoxCollider2D boxCollider, out Vector3 center, out Vector3 halfExtents)
         {
             Transform cachedTransform = boxCollider.transform;
@@ -165,6 +196,12 @@ namespace CodeBoost.Unity.Extensions
         [System.Obsolete("GetBox2DOverlapParams was renamed to GetBox2DOverlapShape; use GetBox2DOverlapShape instead.")]
         public static void GetBox2DOverlapParams(this BoxCollider2D boxCollider, out Vector3 center, out Vector3 halfExtents) => boxCollider.GetBox2DOverlapShape(out center, out halfExtents);
 
+        /// <summary>
+        /// Computes the world center and scaled radius of a circle for an overlap query.
+        /// </summary>
+        /// <param name="circleCollider">The source circle.</param>
+        /// <param name="center">The transformed collider offset.</param>
+        /// <param name="radius">The scaled circle radius.</param>
         public static void GetCircleOverlapShape(this CircleCollider2D circleCollider, out Vector3 center, out float radius)
         {
             Transform cachedTransform = circleCollider.transform;

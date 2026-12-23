@@ -9,13 +9,28 @@ using UnityEngine;
 
 namespace CodeBoost.Unity.Extensions
 {
+    /// <summary>
+    /// Specifies when an Inspector control accepts input.
+    /// </summary>
     public enum EditorLayoutEnableType : byte
     {
+        /// <summary>
+        /// The control accepts input in Edit and Play modes.
+        /// </summary>
         Enabled = 0,
+        /// <summary>
+        /// The control ignores input in both modes.
+        /// </summary>
         Disabled = 1,
+        /// <summary>
+        /// The control ignores input during Play mode.
+        /// </summary>
         DisabledWhilePlaying = 2
     }
 
+    /// <summary>
+    /// Draws Inspector fields and help boxes with optional editing restrictions.
+    /// </summary>
     public static class EditorGUILayoutTools
     {
         /// <summary>
@@ -145,6 +160,9 @@ namespace CodeBoost.Unity.Extensions
         public static void EnableGUIIfPlaying() => EditorGUILayoutTools.SetGUIEnabledIfPlaying(isEnabled: true);
     }
 
+    /// <summary>
+    /// Calculates the Inspector height occupied by the rows of a property drawer.
+    /// </summary>
     public static class PropertyDrawerToolExtensions
     {
         /// <summary>
@@ -164,11 +182,19 @@ namespace CodeBoost.Unity.Extensions
     /// </summary>
     public class PropertyDrawerTool
     {
+        /// <summary>
+        /// Logs an error because a property drawer needs a starting rectangle.
+        /// </summary>
         public PropertyDrawerTool()
         {
             Debug.LogError("This initializer is not supported. Use the initializer with arguments.");
         }
 
+        /// <summary>
+        /// Starts a drawer at the supplied rectangle and captures the current indentation.
+        /// </summary>
+        /// <param name="position">The initial drawing area.</param>
+        /// <param name="lineSpacingMultiplier">The spacing between rows in multiples of the editor line height.</param>
         public PropertyDrawerTool(Rect position, float lineSpacingMultiplier = 1f)
         {
             Position = position;

@@ -3,6 +3,9 @@ using System.Threading;
 
 namespace CodeBoost.Extensions;
 
+/// <summary>
+/// Provides methods for shuffling array entries.
+/// </summary>
 public static class ArrayExtensions
 {
     /// <summary>

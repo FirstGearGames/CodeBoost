@@ -4,6 +4,9 @@ using System.Runtime.CompilerServices;
 
 namespace CodeBoost.Extensions;
 
+/// <summary>
+/// Measures and compares the angle between rotations.
+/// </summary>
 public static class QuaternionExtensions
 {
     /// <summary>

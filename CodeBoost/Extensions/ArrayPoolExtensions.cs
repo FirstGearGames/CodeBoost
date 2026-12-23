@@ -3,6 +3,9 @@ using System.Buffers;
 
 namespace CodeBoost.Extensions;
 
+/// <summary>
+/// Resizes pooled arrays while preserving their contents.
+/// </summary>
 public static class ArrayPoolExtensions
 {
     /// <summary>

@@ -5,6 +5,9 @@ using CodeBoost.Mathematics;
 
 namespace CodeBoost.Extensions;
 
+/// <summary>
+/// Converts unsigned 32-bit values and decodes ZigZag integers.
+/// </summary>
 public static class UInt32Extensions
 {
     /// <summary>

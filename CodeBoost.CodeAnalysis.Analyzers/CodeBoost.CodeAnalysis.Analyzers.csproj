@@ -22,12 +22,14 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+		<!-- Roslyn loads this analyzer in isolation. Only the pool contract names are needed from CodeBoost. -->
 		<Compile Include="..\submodules\CodeAnalysis\**\*.cs"
+				 Exclude="..\submodules\CodeAnalysis\SharedSignatures\CodeBoost\**\*.cs"
 				 Link="CodeAnalysis\%(RecursiveDir)%(Filename)%(Extension)"/>
-	</ItemGroup>
-
-	<ItemGroup>
-	  <ProjectReference Include="..\CodeBoost\CodeBoost.csproj" />
+		<Compile Include="..\submodules\CodeAnalysis\SharedSignatures\CodeBoost\Performance\IPoolResettable.g.cs"
+				 Link="CodeAnalysis\IPoolResettable.g.cs"/>
+		<Compile Include="..\submodules\CodeAnalysis\SharedSignatures\CodeBoost\CodeAnalysis\CreateSignatureAttribute.g.cs"
+				 Link="CodeAnalysis\CreateSignatureAttribute.g.cs"/>
 	</ItemGroup>
 
 	<PropertyGroup>

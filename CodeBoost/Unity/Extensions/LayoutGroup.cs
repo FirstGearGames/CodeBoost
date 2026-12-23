@@ -8,6 +8,9 @@ using UnityEngine.UI;
 
 namespace CodeBoost.Unity.Extensions
 {
+    /// <summary>
+    /// Estimates how many columns fit in a grid layout.
+    /// </summary>
     public static class LayoutGroupExtensions
     {
         /// <summary>

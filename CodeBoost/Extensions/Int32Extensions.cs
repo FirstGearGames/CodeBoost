@@ -3,6 +3,9 @@ using System.Runtime.CompilerServices;
 
 namespace CodeBoost.Extensions;
 
+/// <summary>
+/// Provides signed 32-bit conversions, range checks and ZigZag encoding.
+/// </summary>
 public static class Int32Extensions
 {
     /// <summary>

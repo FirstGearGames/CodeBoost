@@ -53,6 +53,9 @@ public class RingBuffer<T0> : IEnumerable<T0>
         /// </summary>
         private int _initializeCollectionCount;
 
+        /// <summary>
+        /// Captures the current contents of a nonempty buffer for iteration from its oldest entry.
+        /// </summary>
         public void Initialize(RingBuffer<T0> ringBuffer)
         {
             // if none are written then return.
@@ -68,6 +71,7 @@ public class RingBuffer<T0> : IEnumerable<T0>
             Current = default;
         }
 
+        /// <inheritdoc/>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool MoveNext()
         {
@@ -114,6 +118,7 @@ public class RingBuffer<T0> : IEnumerable<T0>
         }
 
         object IEnumerator.Current => Current;
+        /// <inheritdoc/>
         public void Dispose() { }
     }
 
